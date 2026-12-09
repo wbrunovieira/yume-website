@@ -5,12 +5,12 @@ export type Modality = {
   tagline: string;
   description: string;
   benefits: string[];
-  /** Only audiences confirmed by the school's Instagram. */
+  /** Classes listed on the school's current site ("Nossas turmas"). */
   audiences: string[];
 };
 
 /**
- * Sources: Instagram bio and highlights (which modalities and kids classes exist) and the
+ * Sources: the "Nossas turmas" list on yumejiujitsu.app.br (modalities and Adulto/Kids classes) and the
  * school's own "Benefícios de treinar" posts (Jiu-Jitsu and Muay Thai benefits).
  * Descriptions and the benefits for MMA, Taekwondo and Hapkido are general facts about each
  * art, written for the site. TO REVIEW with the client.
@@ -30,7 +30,7 @@ export const MODALITY_LIST: Modality[] = [
       "Aumento de confiança",
       "Socialização",
     ],
-    audiences: ["Adulto", "Kids", "Competição"],
+    audiences: ["Adulto", "Kids"],
   },
   {
     slug: "muay-thai",
@@ -57,7 +57,7 @@ export const MODALITY_LIST: Modality[] = [
     description:
       "Conhecido pelos chutes rápidos, altos e giratórios. Desenvolve flexibilidade e equilíbrio enquanto ensina respeito e autocontrole.",
     benefits: ["Flexibilidade", "Equilíbrio", "Velocidade", "Disciplina"],
-    audiences: [],
+    audiences: ["Adulto", "Kids"],
   },
   {
     slug: "hapkido",
@@ -66,6 +66,6 @@ export const MODALITY_LIST: Modality[] = [
     description:
       "Usa a força do adversário contra ele, com torções, projeções e chaves articulares. Uma arte voltada para situações reais de defesa.",
     benefits: ["Defesa pessoal", "Coordenação", "Controle", "Autoconfiança"],
-    audiences: [],
+    audiences: ["Adulto", "Kids"],
   },
 ];

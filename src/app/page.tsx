@@ -4,7 +4,7 @@ import { StructuredData } from "@/components/structured-data";
 
 /* Temporary placeholders so the header's anchors/active state can be tested.
    Each one is replaced by its real section, one at a time. */
-const PLACEHOLDERS = ["horarios", "professores", "agendar", "contato"];
+const PLACEHOLDERS = ["horarios", "professores", "contato"];
 
 export default function Home() {
   return (
