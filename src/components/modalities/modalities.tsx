@@ -24,6 +24,13 @@ const PERIODS = [
 
 const LEVELS = ["Nunca treinei", "Já treinei antes", "Treino atualmente"] as const;
 
+/** Shown for modalities that have no photo of their own yet. */
+const FALLBACK_PHOTO = { src: "/modalities/academia.jpg", alt: "Logo da Yume na recepção da academia" };
+const PHOTOS = [
+  ...MODALITY_LIST.flatMap((m) => (m.photo ? [m.photo] : [])),
+  FALLBACK_PHOTO,
+];
+
 const joinList = (items: string[]) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} e ${items.at(-1)}`;
 
@@ -45,13 +52,13 @@ function Chip({
       onClick={onClick}
       className={`group/chip inline-flex min-h-12 flex-col items-start justify-center rounded-2xl px-5 py-2.5 text-left text-base font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 transition-[background-color,color,box-shadow,scale] duration-500 ease-fluid active:scale-[0.96] ${
         selected
-          ? "bg-white text-black ring-white"
+          ? "bg-[linear-gradient(180deg,#e80f09_0%,#bd0500_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-12px_rgba(250,7,9,0.8)] ring-white/20"
           : "bg-white/[0.05] text-white/85 ring-white/12 hover:bg-white/[0.1] hover:ring-white/30"
       }`}
     >
       {children}
       {hint && (
-        <span className={`text-[0.8125rem] font-normal ${selected ? "text-black/60" : "text-white/45"}`}>
+        <span className={`text-[0.8125rem] font-normal ${selected ? "text-white/80" : "text-white/45"}`}>
           {hint}
         </span>
       )}
@@ -87,6 +94,7 @@ export function Modalities() {
   const seen = useRef<Set<string>>(new Set());
 
   const modality = MODALITY_LIST.find((m) => m.slug === slug)!;
+  const activePhoto = modality.photo ?? FALLBACK_PHOTO;
 
   const lines = useMemo(() => {
     const ordered = DAYS.filter((d) => days.includes(d.id)).map((d) => d.id);
@@ -377,13 +385,18 @@ export function Modalities() {
                 <div className="overflow-hidden rounded-[calc(2rem-0.375rem)] bg-[#0d0d0d] shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <div data-card-photo className="absolute -inset-y-[10%] inset-x-0">
-                      <Image
-                        src="/hero/tatame-detail.jpg"
-                        alt="Treino de jiu-jitsu no tatame"
-                        fill
-                        sizes="(min-width: 1024px) 36vw, 100vw"
-                        className="object-cover"
-                      />
+                      {PHOTOS.map((photo) => (
+                        <Image
+                          key={photo.src}
+                          src={photo.src}
+                          alt={photo.src === activePhoto.src ? photo.alt : ""}
+                          fill
+                          sizes="(min-width: 1024px) 36vw, 100vw"
+                          className={`object-cover transition-[opacity,scale] duration-[900ms] ease-fluid ${
+                            photo.src === activePhoto.src ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                          }`}
+                        />
+                      ))}
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/30 to-transparent" />
                     <p className="absolute bottom-4 left-5 font-display text-3xl font-extrabold uppercase italic leading-none text-white">

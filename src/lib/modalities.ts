@@ -7,6 +7,8 @@ export type Modality = {
   benefits: string[];
   /** Classes listed on the school's current site ("Nossas turmas"). */
   audiences: string[];
+  /** Placeholder stills (current site / Instagram). Replace with client originals. */
+  photo?: { src: string; alt: string };
 };
 
 /**
@@ -31,6 +33,7 @@ export const MODALITY_LIST: Modality[] = [
       "Socialização",
     ],
     audiences: ["Adulto", "Kids"],
+    photo: { src: "/modalities/jiu-jitsu.jpg", alt: "Treino de jiu-jitsu no tatame" },
   },
   {
     slug: "muay-thai",
@@ -40,6 +43,7 @@ export const MODALITY_LIST: Modality[] = [
       "Luta em pé de origem tailandesa que combina socos, chutes, joelhadas e cotoveladas. Treino intenso, que queima energia e constrói resistência a cada round.",
     benefits: ["Resistência", "Força", "Agilidade", "Coordenação", "Foco", "Redução do estresse"],
     audiences: ["Adulto", "Kids"],
+    photo: { src: "/modalities/muay-thai.jpg", alt: "Aula de muay thai com aparadores na Yume" },
   },
   {
     slug: "mma",
