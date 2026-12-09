@@ -9,7 +9,7 @@ import { CtaButton } from "./cta-button";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
 import { StudentLink } from "./student-link";
-import { isAutoScrolling, scrollToHref, scrollToTop } from "./scroll-to";
+import { scrollToHref, scrollToTop } from "./scroll-to";
 import { useActiveSection } from "./use-active-section";
 
 const HREFS = NAV_LINKS.map((l) => l.href);
@@ -20,7 +20,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const activeId = useActiveSection(HREFS);
 
-  /* Entrance + scroll behaviour. */
+  /* Entrance + scroll state. The island stays visible at all times. */
   useGSAP(
     () => {
       gsap.set(root.current, { opacity: 1 });
@@ -44,28 +44,6 @@ export function Header() {
           .from("[data-brand-text]", { x: -12, opacity: 0, duration: 0.9 }, "-=0.8")
           .from("[data-nav-item]", { y: -16, opacity: 0, filter: "blur(6px)", duration: 0.9, stagger: 0.07 }, "-=0.8")
           .from("[data-cta]", { x: 28, opacity: 0, filter: "blur(6px)", duration: 1, stagger: 0.1 }, "-=0.75");
-
-        // Hide on scroll down / show on scroll up (skipped for reduced motion,
-        // and never while a link-click scroll is in flight).
-        let hidden = false;
-        const toggle = (next: boolean) => {
-          if (next === hidden) return;
-          hidden = next;
-          gsap.to("[data-bar]", {
-            yPercent: hidden ? -160 : 0,
-            duration: 0.7,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-        };
-        ScrollTrigger.create({
-          start: 0,
-          end: "max",
-          onUpdate: (self) => {
-            if (isAutoScrolling()) return toggle(false);
-            toggle(self.direction === 1 && self.scroll() > 240);
-          },
-        });
       });
     },
     { scope: root },
