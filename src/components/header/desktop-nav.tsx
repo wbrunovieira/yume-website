@@ -73,7 +73,7 @@ export function DesktopNav({ activeId }: { activeId: string | null }) {
                 onClick={(e) => {
                   if (scrollToHref(link.href)) e.preventDefault();
                 }}
-                className="group relative block rounded-full px-3 py-2.5 text-nav xl:px-4 font-medium"
+                className="group relative block rounded-full px-4 py-2.5 text-nav font-medium"
               >
                 <span className="relative block overflow-hidden">
                   <span

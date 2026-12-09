@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { CTA, NAV_LINKS, SCHOOL } from "@/lib/nav";
 import { CtaButton } from "./cta-button";
-import { OpenStatus } from "./open-status";
 import { StudentLink } from "./student-link";
 
 type Props = {
@@ -135,9 +134,6 @@ export function MobileMenu({ open, activeId, onNavigate }: Props) {
         </div>
         <div data-menu-foot>
           <StudentLink variant="block" />
-        </div>
-        <div data-menu-foot>
-          <OpenStatus />
         </div>
         <div data-menu-foot className="flex items-end justify-between gap-4 text-[0.9375rem] leading-snug text-white/65">
           <p>

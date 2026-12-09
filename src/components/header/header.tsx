@@ -131,7 +131,7 @@ export function Header() {
       <MobileMenu open={open} activeId={activeId} onNavigate={navigateFromMenu} />
 
       <div data-bar className="relative z-10 mx-auto px-3 pt-4 sm:px-5 sm:pt-6 lg:w-max">
-        <div className="relative flex h-16 items-center justify-between gap-4 pl-2 pr-2.5 lg:gap-4 lg:pr-2 xl:gap-8 2xl:gap-12">
+        <div className="relative flex h-16 items-center justify-between gap-4 pl-2 pr-2.5 lg:gap-8 lg:pr-2 xl:gap-12">
           {/* Glass surface: one clean layer, lit from above. */}
           <span
             aria-hidden

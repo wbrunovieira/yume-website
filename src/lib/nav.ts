@@ -2,12 +2,8 @@ export const NAV_LINKS = [
   { label: "Início", href: "#inicio" },
   { label: "Sobre", href: "#sobre" },
   { label: "Turmas", href: "#turmas" },
-  { label: "Horários", href: "#horarios" },
-  { label: "Professores", href: "#professores" },
   { label: "Contato", href: "#contato" },
 ] as const;
-
-
 
 export const SCHOOL = {
   name: "Yume Escola de Lutas",
@@ -15,14 +11,8 @@ export const SCHOOL = {
   address: "R. Dr. Bento Vidal, 102 · Novo Osasco",
   instagram: "@yumejiujitsu",
   instagramUrl: "https://www.instagram.com/yumejiujitsu/",
-} as const;
-
-/** Opening hours. TO CONFIRM with the client (source: Instagram post "06:00 às 22:00"). */
-export const HOURS = {
-  timeZone: "America/Sao_Paulo",
-  openHour: 6,
-  closeHour: 22,
-  openDays: [1, 2, 3, 4, 5, 6], // 0 = Sunday
+  phoneDisplay: "(11) 93741-4446",
+  mapsQuery: "Yume Escola de Lutas, R. Dr. Bento Vidal, 102, Novo Osasco, Osasco - SP, 06142-100",
 } as const;
 
 /** Digits only, with country code (e.g. "5511999999999"). Leave empty until the client provides it. */
