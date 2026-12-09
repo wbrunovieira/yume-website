@@ -1,4 +1,5 @@
 export const NAV_LINKS = [
+  { label: "Início", href: "#inicio" },
   { label: "Modalidades", href: "#modalidades" },
   { label: "Horários", href: "#horarios" },
   { label: "Professores", href: "#professores" },

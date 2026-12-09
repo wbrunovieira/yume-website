@@ -25,6 +25,7 @@ export function Hero() {
 
   return (
     <section
+      id="inicio"
       ref={root}
       className="flex min-h-svh flex-col items-center justify-center gap-6 px-6 pt-28"
     >
