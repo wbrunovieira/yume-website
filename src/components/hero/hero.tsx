@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { CTA, MODALITIES } from "@/lib/nav";
 import { CtaButton } from "@/components/header/cta-button";
 import { scrollToHref } from "@/components/header/scroll-to";
+import { LogoSketch } from "./logo-sketch";
 
 const FACTS = [
   { title: "5 modalidades", text: "Jiu-Jitsu, Muay Thai, MMA, Taekwondo e Hapkido" },
@@ -25,7 +26,8 @@ export function Hero() {
         gsap
           .timeline({ defaults: { ease: "power4.out" }, delay: 0.55 })
           .from("[data-photo]", { scale: 1.12, opacity: 0, duration: 2.2, ease: "power3.out" }, 0)
-          .from("[data-glyph]", { scale: 0.9, rotate: -8, opacity: 0, duration: 2, ease: "power3.out" }, 0.2)
+          .from("[data-glyph]", { scale: 0.94, rotate: -6, duration: 3.2, ease: "power2.out" }, 0.2)
+          .from("[data-sketch]", { drawSVG: "0%", duration: 2.8, ease: "power2.inOut", stagger: 0.12 }, 0.2)
           .from("[data-tag]", { y: 16, opacity: 0, filter: "blur(6px)", duration: 0.9 }, 0.15)
           .from("[data-line]", { yPercent: 112, rotate: 3, duration: 1.25, stagger: 0.11 }, 0.2)
           .from("[data-sub]", { y: 28, opacity: 0, filter: "blur(8px)", duration: 1.1 }, 0.75)
@@ -140,17 +142,16 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_78%_30%,rgba(250,7,9,0.16),transparent_70%)] mix-blend-screen" />
       </div>
 
-      {/* ——— Logo outline: a faint sketch of the mark, drifting behind the copy ——— */}
+      {/* ——— Logo outline: a faint sketch of the mark that draws itself on load ——— */}
       <div
         aria-hidden
         className="pointer-events-none absolute -right-[38vw] top-[6vh] -z-10 sm:-right-[18vw] lg:-right-[6vw] lg:top-1/2 lg:-translate-y-1/2"
       >
         <div data-glyph-scroll>
           <div data-glyph-pointer>
-            <div
-              data-glyph
-              className="size-[min(125vw,36rem)] bg-[linear-gradient(160deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.45)_40%,rgba(250,7,9,0.9)_100%)] opacity-[0.16] [mask-image:url(/brand/yume-logo-outline.webp)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] lg:size-[min(52vw,92vh,54rem)] lg:opacity-[0.2]"
-            />
+            <div data-glyph className="size-[min(125vw,36rem)] opacity-[0.18] lg:size-[min(52vw,92vh,54rem)] lg:opacity-[0.24]">
+              <LogoSketch className="size-full" />
+            </div>
           </div>
         </div>
       </div>
