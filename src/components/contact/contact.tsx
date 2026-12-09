@@ -7,6 +7,7 @@ import { CTA, NAV_LINKS, SCHOOL, STUDENT_AREA } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { CtaButton } from "@/components/header/cta-button";
 import { scrollToHref } from "@/components/header/scroll-to";
+import { WBSignature } from "@/components/wb-signature";
 import { LogoSketch } from "@/components/hero/logo-sketch";
 
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SCHOOL.mapsQuery)}`;
@@ -351,9 +352,10 @@ export function Contact() {
 
           <CtaButton href={CTA.href}>{CTA.label}</CtaButton>
         </div>
-        <p className="mx-auto mt-12 max-w-[88rem] text-sm text-white/40">
-          © {SCHOOL.name}. Todos os direitos reservados.
-        </p>
+        <div className="mx-auto mt-12 flex max-w-[88rem] flex-col items-center gap-6 border-t border-white/10 pt-8 sm:flex-row sm:justify-between">
+          <p className="text-sm text-white/50">© {SCHOOL.name}. Todos os direitos reservados.</p>
+          <WBSignature className="text-white/80" />
+        </div>
       </footer>
     </div>
   );
