@@ -111,12 +111,12 @@ export function About() {
         const manifesto = SplitText.create("[data-manifesto]", { type: "words" });
         gsap.fromTo(
           manifesto.words,
-          { opacity: 0.16 },
+          { opacity: 0.2 },
           {
             opacity: 1,
             ease: "none",
             stagger: 0.08,
-            scrollTrigger: { trigger: "[data-manifesto]", start: "top 82%", end: "bottom 55%", scrub: 0.6 },
+            scrollTrigger: { trigger: "[data-manifesto-wrap]", start: "top 82%", end: "bottom 55%", scrub: 0.6 },
           },
         );
 
@@ -192,14 +192,19 @@ export function About() {
           </div>
 
           <div className="lg:col-span-7 lg:pt-4">
-            <p
-              data-manifesto
-              className="text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)] font-medium leading-[1.25] tracking-[-0.01em] text-white"
-            >
-              As artes marciais desenvolvem confiança, disciplina, condicionamento, estratégia e
-              autocontrole. Na Yume, cada aluno recebe orientação para evoluir com segurança,
-              respeito e constância, sempre de acordo com o seu nível.
-            </p>
+            <div data-manifesto-wrap className="max-w-[40rem]">
+              <p
+                data-manifesto
+                className="text-balance text-[clamp(1.625rem,1.2rem+1.5vw,2.375rem)] font-medium leading-[1.2] tracking-[-0.015em] text-white"
+              >
+                As artes marciais desenvolvem confiança, disciplina, condicionamento, estratégia e
+                autocontrole.
+              </p>
+              <p data-manifesto className="mt-6 text-pretty text-lead leading-relaxed text-white/70">
+                Na Yume, cada aluno recebe orientação para evoluir com segurança, respeito e
+                constância, sempre de acordo com o seu nível.
+              </p>
+            </div>
             <ul data-commits className="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {COMMITMENTS.map((c) => (
                 <li key={c} data-commit className="flex items-start gap-3 text-[1.0625rem] leading-snug text-white/75">
