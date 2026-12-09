@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE, SITE_URL } from "@/lib/site";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Header } from "@/components/header/header";
 
@@ -22,9 +23,20 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Yume Escola de Lutas | Osasco",
-  description:
-    "Jiu-Jitsu, Muay Thai, MMA, Taekwondo e Hapkido em Novo Osasco. Turmas infantis e adultas, aulas coletivas e particulares.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+  },
+  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

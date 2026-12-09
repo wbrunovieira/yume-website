@@ -139,29 +139,30 @@ export function Hero() {
           className="inline-flex w-max items-center gap-2.5 rounded-full bg-white/[0.05] px-4 py-2 text-eyebrow font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10"
         >
           <span className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(250,7,9,0.8)]" />
-          Escola de lutas em Novo Osasco
+          Yume Escola de Lutas · Novo Osasco
         </p>
 
-        <h1 className="mt-6 font-display text-hero font-extrabold uppercase italic leading-[0.84] tracking-[-0.01em] sm:mt-6">
-          <span className="sr-only">
-            Treine {MODALITIES.slice(0, -1).join(", ")} e {MODALITIES.at(-1)} na Yume.
-          </span>
-          <span aria-hidden className="block">
+        <h1
+          aria-label={`Treine ${MODALITIES.slice(0, -1).join(", ")} e ${MODALITIES.at(-1)} em Osasco`}
+          className="mt-6 font-display text-hero font-extrabold uppercase italic leading-[0.84] tracking-[-0.01em] sm:mt-6">
+          <span className="block">
             <span className="block overflow-hidden pb-[0.06em] pr-[0.12em]">
               <span data-line className="block origin-left text-white">
-                Treine
+                Treine<span className="sr-only"> </span>
               </span>
             </span>
             <span className="block overflow-hidden pb-[0.06em] pr-[0.12em]">
               <span data-line className="block origin-left">
                 <span className="relative grid overflow-hidden pr-[0.12em]">
-                  {MODALITIES.map((word) => (
+                  {MODALITIES.map((word, i) => (
                     <span
                       key={word}
                       data-word
                       className="col-start-1 row-start-1 w-max whitespace-nowrap bg-[linear-gradient(180deg,#ff4a3d_0%,#fa0709_45%,#b00400_100%)] bg-clip-text pr-[0.08em] text-transparent"
                     >
                       {word}
+                      {/* Separator for crawlers and copy/paste; the words are stacked visually. */}
+                      <span className="sr-only">{i < MODALITIES.length - 1 ? ", " : " "}</span>
                     </span>
                   ))}
                 </span>
@@ -169,15 +170,15 @@ export function Hero() {
             </span>
             <span className="block overflow-hidden pb-[0.06em] pr-[0.12em]">
               <span data-line className="block origin-left text-white">
-                na Yume.
+                em Osasco.
               </span>
             </span>
           </span>
         </h1>
 
         <p data-sub className="mt-6 max-w-[34rem] text-lead leading-relaxed text-white/70 sm:mt-7">
-          Disciplina, evolução e transformação através das artes marciais. Turmas para crianças e
-          adultos, do primeiro treino à competição.
+          Aulas para crianças e adultos em Novo Osasco, do primeiro treino à competição. Disciplina,
+          evolução e transformação através das artes marciais.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-4">
