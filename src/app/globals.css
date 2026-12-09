@@ -125,3 +125,18 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* Typing caret in the hero headline. */
+@keyframes caret-blink {
+  0%,
+  55% {
+    visibility: visible;
+  }
+  56%,
+  100% {
+    visibility: hidden;
+  }
+}
+.caret-blink {
+  animation: caret-blink 0.9s steps(1) infinite;
+}

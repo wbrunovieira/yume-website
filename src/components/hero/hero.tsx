@@ -21,9 +21,6 @@ export function Hero() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const words = gsap.utils.toArray<HTMLElement>("[data-word]");
-        gsap.set(words.slice(1), { yPercent: 115 });
-
         /* 1 — Load sequence: one orchestrated moment. */
         gsap
           .timeline({ defaults: { ease: "power4.out" }, delay: 0.55 })
@@ -36,19 +33,45 @@ export function Hero() {
           .from("[data-rule]", { scaleX: 0, transformOrigin: "left", duration: 1.4, ease: "power3.inOut" }, 0.9)
           .from("[data-fact]", { y: 20, opacity: 0, duration: 0.9, stagger: 0.09 }, 1.2);
 
-        /* 2 — The modality word rolls through everything the school teaches. */
-        const roll = gsap.timeline({ repeat: -1, delay: 2.6 });
+        /* 2 — The modality is typed, held, erased and replaced, like a live caret. */
+        const words = gsap.utils.toArray<HTMLElement>("[data-word]");
+        const caret = root.current!.querySelector<HTMLElement>("[data-caret]")!;
+        const charsOf = (w: HTMLElement) => Array.from(w.querySelectorAll<HTMLElement>("[data-char]"));
+        const place = (char?: HTMLElement) => {
+          const pad = char ? parseFloat(getComputedStyle(char).paddingRight) : 0;
+          gsap.set(caret, { x: char ? char.offsetLeft + char.offsetWidth - pad : 0 });
+        };
+
+        gsap.set(words, { opacity: 1 });
+        words.slice(1).forEach((w) => gsap.set(charsOf(w), { opacity: 0 }));
+
+        const typer = gsap.timeline({ repeat: -1, delay: 2.2 });
+        let t = 0;
+        typer.call(() => {
+          place(charsOf(words[0]).at(-1));
+          gsap.set(caret, { opacity: 1 });
+        }, undefined, t);
         words.forEach((word, i) => {
-          const next = words[(i + 1) % words.length];
-          roll
-            .to(word, { yPercent: -115, duration: 0.85, ease: "power4.inOut" }, `+=1.5`)
-            .fromTo(
-              next,
-              { yPercent: 115 },
-              { yPercent: 0, duration: 0.85, ease: "power4.inOut", immediateRender: false },
-              "<",
-            );
+          const current = charsOf(word);
+          const next = charsOf(words[(i + 1) % words.length]);
+          t += 1.9; // hold the finished word
+          for (let k = current.length - 1; k >= 0; k--) {
+            typer.call(() => {
+              current[k].style.opacity = "0";
+              place(current[k - 1]);
+            }, undefined, t);
+            t += 0.04;
+          }
+          t += 0.28;
+          next.forEach((char) => {
+            typer.call(() => {
+              char.style.opacity = "1";
+              place(char);
+            }, undefined, t);
+            t += 0.075;
+          });
         });
+        typer.to({}, { duration: 0.01 }, t);
 
         /* 3 — Scroll: copy lifts away, photo and logo outline drift slower (depth). */
         gsap.to("[data-copy]", {
@@ -153,18 +176,31 @@ export function Hero() {
             </span>
             <span className="block overflow-hidden pb-[0.06em] pr-[0.12em]">
               <span data-line className="block origin-left">
-                <span className="relative grid overflow-hidden pr-[0.12em]">
+                <span className="relative grid pr-[0.12em]">
                   {MODALITIES.map((word, i) => (
                     <span
                       key={word}
                       data-word
-                      className="col-start-1 row-start-1 w-max whitespace-nowrap bg-[linear-gradient(180deg,#ff4a3d_0%,#fa0709_45%,#b00400_100%)] bg-clip-text pr-[0.08em] text-transparent"
+                      className={`col-start-1 row-start-1 w-max whitespace-nowrap ${i ? "opacity-0" : ""}`}
                     >
-                      {word}
+                      {Array.from(word).map((char, j) => (
+                        <span
+                          key={j}
+                          data-char
+                          className="-mx-[0.1em] inline-block bg-[linear-gradient(180deg,#ff4a3d_0%,#fa0709_45%,#b00400_100%)] bg-clip-text px-[0.1em] text-transparent"
+                        >
+                          {char === " " ? "\u00A0" : char}
+                        </span>
+                      ))}
                       {/* Separator for crawlers and copy/paste; the words are stacked visually. */}
                       <span className="sr-only">{i < MODALITIES.length - 1 ? ", " : " "}</span>
                     </span>
                   ))}
+                  <span
+                    data-caret
+                    aria-hidden
+                    className="caret-blink pointer-events-none absolute left-[0.06em] top-[0.09em] h-[0.7em] w-[0.05em] -skew-x-[9deg] rounded-full bg-brand opacity-0 shadow-[0_0_18px_rgba(250,7,9,0.9)]"
+                  />
                 </span>
               </span>
             </span>
