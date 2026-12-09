@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { CTA, NAV_LINKS, SCHOOL } from "@/lib/nav";
 import { CtaButton } from "./cta-button";
+import { OpenStatus } from "./open-status";
 
 type Props = {
   open: boolean;
@@ -95,8 +96,12 @@ export function MobileMenu({ open, activeId, onNavigate }: Props) {
               className="group flex items-baseline gap-4 overflow-hidden py-3.5"
             >
               <span data-menu-line className="flex items-baseline gap-4">
-                <span className="font-mono text-xs text-brand">0{i + 1}</span>
-                <span className="text-[clamp(2.25rem,11vw,3.75rem)] font-semibold leading-none tracking-tight text-white transition-colors group-active:text-brand">
+                <span className="font-mono text-sm text-brand">0{i + 1}</span>
+                <span
+                  className={`text-menu font-semibold leading-none tracking-tight transition-colors group-active:text-brand ${
+                    activeId === link.href ? "text-brand" : "text-white"
+                  }`}
+                >
                   {link.label}
                 </span>
               </span>
@@ -108,11 +113,14 @@ export function MobileMenu({ open, activeId, onNavigate }: Props) {
 
       <div className="relative flex flex-col gap-6">
         <div data-menu-foot>
-          <CtaButton href={CTA.href} onNavigate={() => onNavigate(CTA.href)} className="w-full justify-center py-4 text-base">
+          <CtaButton href={CTA.href} size="lg" onNavigate={() => onNavigate(CTA.href)} className="w-full justify-center">
             {CTA.label}
           </CtaButton>
         </div>
-        <div data-menu-foot className="flex items-end justify-between text-sm text-white/55">
+        <div data-menu-foot>
+          <OpenStatus />
+        </div>
+        <div data-menu-foot className="flex items-end justify-between gap-4 text-[0.9375rem] leading-snug text-white/65">
           <p>
             {SCHOOL.address}
             <br />

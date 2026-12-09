@@ -26,12 +26,15 @@ export function Hero() {
   return (
     <section
       ref={root}
-      className="flex min-h-screen flex-col items-center justify-center gap-6 px-6"
+      className="flex min-h-svh flex-col items-center justify-center gap-6 px-6 pt-28"
     >
-      <h1 data-title className="text-7xl font-semibold tracking-tight md:text-9xl">
+      <h1
+        data-title
+        className="text-hero font-semibold leading-[0.9] tracking-tight"
+      >
         Yume
       </h1>
-      <p data-sub className="max-w-md text-center text-lg text-neutral-500">
+      <p data-sub className="max-w-md text-center text-lead text-neutral-400">
         A high-end experience, built with Next.js, Tailwind and GSAP.
       </p>
     </section>

@@ -49,7 +49,7 @@ export function DesktopNav({ activeId }: { activeId: string | null }) {
                 onClick={(e) => {
                   if (scrollToHref(link.href)) e.preventDefault();
                 }}
-                className="group relative block rounded-full px-4 py-2 text-sm font-medium"
+                className="group relative block rounded-full px-4 py-2.5 text-nav font-medium"
               >
                 <span className="relative block overflow-hidden">
                   <span className="block text-white/70 transition-transform duration-500 ease-out-expo group-hover:-translate-y-full">
@@ -64,7 +64,7 @@ export function DesktopNav({ activeId }: { activeId: string | null }) {
                 </span>
                 <span
                   aria-hidden
-                  className={`absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-brand transition-transform duration-500 ease-out-expo ${
+                  className={`absolute bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(250,7,9,0.8)] transition-transform duration-500 ease-out-expo ${
                     active ? "scale-100" : "scale-0"
                   }`}
                 />

@@ -8,11 +8,12 @@ type Props = {
   href: string;
   children: React.ReactNode;
   className?: string;
+  size?: "md" | "lg";
   onNavigate?: () => void;
 };
 
 /** Pill CTA with a magnetic pull toward the cursor and a fill-sweep hover. */
-export function CtaButton({ href, children, className = "", onNavigate }: Props) {
+export function CtaButton({ href, children, className = "", size = "md", onNavigate }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
   const xTo = useRef<gsap.QuickToFunc | null>(null);
   const yTo = useRef<gsap.QuickToFunc | null>(null);
@@ -44,10 +45,14 @@ export function CtaButton({ href, children, className = "", onNavigate }: Props)
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       onClick={(e) => {
-        if (scrollToHref(href)) e.preventDefault();
-        onNavigate?.();
+        if (onNavigate) {
+          e.preventDefault();
+          onNavigate();
+        } else if (scrollToHref(href)) {
+          e.preventDefault();
+        }
       }}
-      className={`group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-brand px-5 py-3 text-sm font-semibold tracking-wide text-white shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset,0_10px_30px_-10px_rgba(250,7,9,0.7)] ${className}`}
+      className={`group relative inline-flex items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full bg-brand-strong ${size === "lg" ? "px-6 py-4 text-lg" : "px-6 py-3.5 text-nav"} font-semibold tracking-wide text-white shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset,0_10px_30px_-10px_rgba(250,7,9,0.7)] ${className}`}
     >
       <span
         aria-hidden

@@ -14,3 +14,14 @@ export const SCHOOL = {
   instagram: "@yumejiujitsu",
   instagramUrl: "https://www.instagram.com/yumejiujitsu/",
 } as const;
+
+/** Opening hours. TO CONFIRM with the client (source: Instagram post "06:00 às 22:00"). */
+export const HOURS = {
+  timeZone: "America/Sao_Paulo",
+  openHour: 6,
+  closeHour: 22,
+  openDays: [1, 2, 3, 4, 5, 6], // 0 = Sunday
+} as const;
+
+/** Digits only, with country code (e.g. "5511999999999"). Leave empty until the client provides it. */
+export const WHATSAPP_NUMBER = "";
