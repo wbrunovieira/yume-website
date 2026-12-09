@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { SectionSketch } from "@/components/section-sketch";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 
 /* Copy source: the "Sobre" and "Diferenciais" blocks of the client's current site. */
@@ -128,7 +129,8 @@ export function About() {
   );
 
   return (
-    <section id="sobre" ref={root} className="relative overflow-x-clip pt-28 sm:pt-36 lg:pt-44">
+    <section id="sobre" ref={root} className="relative isolate overflow-x-clip pt-28 sm:pt-36 lg:pt-44">
+      <SectionSketch side="left" className="top-[62%]" />
       {/* ——— Values marquee ——— */}
       <div data-marquee-wrap className="-rotate-2">
         <p className="sr-only">{VALUES.join(", ")}</p>

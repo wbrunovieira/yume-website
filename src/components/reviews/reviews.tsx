@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { SectionSketch } from "@/components/section-sketch";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { GOOGLE_RATING, REVIEWS, type Review } from "@/lib/reviews";
 
@@ -150,7 +151,8 @@ export function Reviews() {
   );
 
   return (
-    <section id="avaliacoes" ref={root} className="relative overflow-x-clip pb-28 sm:pb-36 lg:pb-44">
+    <section id="avaliacoes" ref={root} className="relative isolate overflow-x-clip pb-28 sm:pb-36 lg:pb-44">
+      <SectionSketch side="right" />
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-12">
         <div data-head className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">

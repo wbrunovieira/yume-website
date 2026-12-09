@@ -26,9 +26,11 @@ function Arrow() {
   );
 }
 
-function Badge({ children }: { children: React.ReactNode }) {
+/** Second line of the title, so "Jiu-Jitsu Adulto" and "Jiu-Jitsu Kids" read as different classes. */
+function Audience({ children }: { children: string | null }) {
+  if (!children) return null;
   return (
-    <span className="inline-flex rounded-full bg-black/45 px-3 py-1 text-sm font-medium text-white ring-1 ring-white/20">
+    <span className="block bg-[linear-gradient(180deg,#ff4a3d_0%,#fa0709_45%,#c40500_100%)] bg-clip-text pr-[0.1em] text-transparent">
       {children}
     </span>
   );
@@ -118,15 +120,13 @@ export function Turmas() {
                     />
                   </span>
                   <span className="absolute inset-0 bg-[linear-gradient(200deg,rgba(250,7,9,0.22),transparent_45%),linear-gradient(to_top,rgba(7,7,7,0.92)_8%,transparent_60%)]" />
-                  <span className="absolute left-5 top-5">
-                    <Badge>{t.audience}</Badge>
-                  </span>
                   <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
                     <span>
                       <span className="block font-display text-[clamp(2.5rem,1.6rem+2.4vw,3.75rem)] font-extrabold uppercase italic leading-[0.9] text-white">
                         {t.modality}
+                        <Audience>{t.audience}</Audience>
                       </span>
-                      <span className="mt-2 block text-[0.9375rem] font-medium text-white/75">Agendar treino</span>
+                      <span className="mt-3 block text-[0.9375rem] font-medium text-white/75">Agendar treino</span>
                     </span>
                     <Arrow />
                   </span>
@@ -145,18 +145,18 @@ export function Turmas() {
                 onClick={() => pick(t)}
                 className="group/card block w-full rounded-[2rem] bg-white/[0.04] p-1.5 text-left ring-1 ring-white/10 transition-[box-shadow,scale] duration-700 ease-fluid hover:ring-white/25 active:scale-[0.985]"
               >
-                <span className="relative flex min-h-44 flex-col justify-between gap-8 overflow-hidden rounded-[calc(2rem-0.375rem)] bg-[#0d0d0d] p-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
+                <span className="relative flex min-h-44 flex-col justify-end gap-8 overflow-hidden rounded-[calc(2rem-0.375rem)] bg-[#0d0d0d] p-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
                   <span
                     aria-hidden
                     className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-[radial-gradient(closest-side,rgba(250,7,9,0.28),transparent)] opacity-0 transition-opacity duration-700 ease-fluid group-hover/card:opacity-100"
                   />
-                  <span className="relative">{t.audience && <Badge>{t.audience}</Badge>}</span>
                   <span className="relative flex items-end justify-between gap-4">
                     <span>
                       <span className="block font-display text-[clamp(2.25rem,1.5rem+2vw,3.25rem)] font-extrabold uppercase italic leading-[0.9] text-white">
                         {t.modality}
+                        <Audience>{t.audience}</Audience>
                       </span>
-                      <span className="mt-2 block text-[0.9375rem] font-medium text-white/60">Agendar treino</span>
+                      <span className="mt-3 block text-[0.9375rem] font-medium text-white/60">Agendar treino</span>
                     </span>
                     <Arrow />
                   </span>

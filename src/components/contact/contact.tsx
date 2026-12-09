@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 import { CtaButton } from "@/components/header/cta-button";
 import { scrollToHref } from "@/components/header/scroll-to";
 import { WBSignature } from "@/components/wb-signature";
+import { SectionSketch } from "@/components/section-sketch";
 import { LogoSketch } from "@/components/hero/logo-sketch";
 
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SCHOOL.mapsQuery)}`;
@@ -216,7 +217,8 @@ export function Contact() {
       </section>
 
       {/* ——— Contact ——— */}
-      <section id="contato" className="px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
+      <section id="contato" className="relative isolate px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
+        <SectionSketch side="left" />
         <div className="mx-auto max-w-[88rem]">
           <div data-head>
             <p
