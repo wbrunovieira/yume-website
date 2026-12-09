@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { CTA, MODALITIES } from "@/lib/nav";
@@ -26,13 +27,12 @@ export function Hero() {
         /* 1 — Load sequence: one orchestrated moment. */
         gsap
           .timeline({ defaults: { ease: "power4.out" }, delay: 0.55 })
-          .from("[data-glyph]", { scale: 1.18, opacity: 0, filter: "blur(18px)", duration: 1.8, ease: "power3.out" }, 0)
-          .from("[data-ring]", { scale: 0.86, opacity: 0, duration: 1.6, ease: "power3.out" }, 0.1)
+          .from("[data-photo]", { scale: 1.12, opacity: 0, duration: 2.2, ease: "power3.out" }, 0)
+          .from("[data-glyph]", { scale: 0.9, rotate: -8, opacity: 0, duration: 2, ease: "power3.out" }, 0.2)
           .from("[data-tag]", { y: 16, opacity: 0, filter: "blur(6px)", duration: 0.9 }, 0.15)
           .from("[data-line]", { yPercent: 112, rotate: 3, duration: 1.25, stagger: 0.11 }, 0.2)
           .from("[data-sub]", { y: 28, opacity: 0, filter: "blur(8px)", duration: 1.1 }, 0.75)
           .from("[data-action]", { y: 24, opacity: 0, filter: "blur(6px)", duration: 0.95, stagger: 0.1 }, 0.9)
-          .from("[data-chip]", { y: 14, opacity: 0, duration: 0.9 }, 1.15)
           .from("[data-rule]", { scaleX: 0, transformOrigin: "left", duration: 1.4, ease: "power3.inOut" }, 0.9)
           .from("[data-fact]", { y: 20, opacity: 0, duration: 0.9, stagger: 0.09 }, 1.2);
 
@@ -50,17 +50,22 @@ export function Hero() {
             );
         });
 
-        /* 3 — Scroll: copy lifts away, the glyph drifts slower (depth). */
+        /* 3 — Scroll: copy lifts away, photo and logo outline drift slower (depth). */
         gsap.to("[data-copy]", {
           yPercent: -14,
           opacity: 0,
           ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom 35%", scrub: true },
         });
+        gsap.to("[data-photo-scroll]", {
+          yPercent: 10,
+          scale: 1.06,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+        });
         gsap.to("[data-glyph-scroll]", {
-          yPercent: 22,
-          scale: 1.08,
-          opacity: 0.2,
+          yPercent: 18,
+          rotate: 10,
           ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
         });
@@ -70,16 +75,12 @@ export function Hero() {
       mm.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
         const gx = gsap.quickTo("[data-glyph-pointer]", "x", { duration: 1.2, ease: "power3.out" });
         const gy = gsap.quickTo("[data-glyph-pointer]", "y", { duration: 1.2, ease: "power3.out" });
-        const rx = gsap.quickTo("[data-ring]", "x", { duration: 1.6, ease: "power3.out" });
-        const ry = gsap.quickTo("[data-ring]", "y", { duration: 1.6, ease: "power3.out" });
         const el = root.current!;
         const onMove = (e: PointerEvent) => {
           const nx = e.clientX / window.innerWidth - 0.5;
           const ny = e.clientY / window.innerHeight - 0.5;
-          gx(nx * -36);
-          gy(ny * -28);
-          rx(nx * 18);
-          ry(ny * 14);
+          gx(nx * -30);
+          gy(ny * -22);
         };
         el.addEventListener("pointermove", onMove);
         return () => el.removeEventListener("pointermove", onMove);
@@ -96,34 +97,40 @@ export function Hero() {
       ref={root}
       className="relative isolate flex min-h-[100dvh] flex-col overflow-hidden px-5 pt-28 sm:px-8 sm:pt-32 lg:px-12"
     >
-      {/* ——— Visual: 夢 (yume, "dream") inside the logo's ring ——— */}
+      {/* ——— Photo (from the school's current site) ——— */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+        <div data-photo-scroll className="absolute inset-y-0 right-0 w-full lg:w-[82%]">
+          <Image
+            data-photo
+            src="/hero/tatame.jpg"
+            alt=""
+            fill
+            preload
+            sizes="(min-width: 1024px) 82vw, 100vw"
+            className="object-cover object-[58%_center] lg:object-center"
+          />
+        </div>
+        {/* Legibility + blend into the page: left fade, top/bottom fades, red wash. */}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#070707_0%,rgba(7,7,7,0.94)_22%,rgba(7,7,7,0.55)_48%,rgba(7,7,7,0.15)_72%,rgba(7,7,7,0.35)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(7,7,7,0.72)_0%,rgba(7,7,7,0.6)_35%,rgba(7,7,7,0.86)_70%,#070707_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#070707] to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#070707]/80 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_78%_30%,rgba(250,7,9,0.16),transparent_70%)] mix-blend-screen" />
+      </div>
+
+      {/* ——— Logo outline: a faint sketch of the mark, drifting behind the copy ——— */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-[22vw] top-[13vh] -z-10 sm:-right-[10vw] lg:-right-[3vw] lg:top-1/2 lg:-translate-y-[52%]"
+        className="pointer-events-none absolute -right-[38vw] top-[6vh] -z-10 sm:-right-[18vw] lg:-right-[6vw] lg:top-1/2 lg:-translate-y-1/2"
       >
         <div data-glyph-scroll>
-          <div className="relative grid size-[min(120vw,34rem)] place-items-center lg:size-[min(44vw,78vh,44rem)]">
-            <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(250,7,9,0.34),transparent_66%)] blur-2xl" />
-            <div data-ring className="absolute inset-0">
-              <div className="island-border" />
-              <div className="absolute inset-[5%] rounded-full ring-1 ring-white/[0.05]" />
-            </div>
-            <div data-glyph-pointer>
-              <div
-                data-glyph
-                className="bg-[linear-gradient(180deg,rgba(255,60,48,0.6)_0%,rgba(250,7,9,0.36)_50%,rgba(250,7,9,0.14)_100%)] bg-clip-text font-jp text-[min(70vw,20rem)] leading-none text-transparent lg:text-[min(27vw,50vh,27rem)]"
-              >
-                夢
-              </div>
-            </div>
+          <div data-glyph-pointer>
+            <div
+              data-glyph
+              className="size-[min(125vw,36rem)] bg-[linear-gradient(160deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.45)_40%,rgba(250,7,9,0.9)_100%)] opacity-[0.16] [mask-image:url(/brand/yume-logo-outline.webp)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] lg:size-[min(52vw,92vh,54rem)] lg:opacity-[0.2]"
+            />
           </div>
         </div>
       </div>
-      {/* Keeps the headline readable where it overlaps the glyph. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(7,7,7,0.9)_0%,rgba(7,7,7,0.55)_45%,transparent_75%)] max-lg:bg-[linear-gradient(180deg,rgba(7,7,7,0.2)_0%,rgba(7,7,7,0.78)_55%,rgba(7,7,7,0.9)_100%)]"
-      />
 
       {/* ——— Copy ——— */}
       <div data-copy className="mx-auto flex w-full max-w-[88rem] flex-1 flex-col justify-center">
@@ -206,19 +213,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      {/* Meaning of the name, anchored to the glyph on large screens. */}
-      <p
-        data-chip
-        className="absolute bottom-[10.5rem] right-12 hidden items-center gap-3 rounded-full bg-black/40 py-2 pl-2 pr-5 text-sm text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10 backdrop-blur-md lg:inline-flex"
-      >
-        <span className="grid size-9 place-items-center rounded-full bg-brand-strong font-jp text-lg leading-none text-white">
-          夢
-        </span>
-        <span>
-          <span className="font-medium text-white">Yume</span> significa sonho em japonês
-        </span>
-      </p>
 
       {/* ——— Facts ——— */}
       <div data-copy className="mx-auto mt-10 w-full max-w-[88rem] pb-7 sm:pb-8">
