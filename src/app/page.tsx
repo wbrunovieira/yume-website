@@ -1,15 +1,17 @@
 import { Hero } from "@/components/hero/hero";
+import { Modalities } from "@/components/modalities/modalities";
 import { StructuredData } from "@/components/structured-data";
 
 /* Temporary placeholders so the header's anchors/active state can be tested.
    Each one is replaced by its real section, one at a time. */
-const PLACEHOLDERS = ["modalidades", "horarios", "professores", "agendar", "contato"];
+const PLACEHOLDERS = ["horarios", "professores", "agendar", "contato"];
 
 export default function Home() {
   return (
     <main id="main">
       <StructuredData />
       <Hero />
+      <Modalities />
       {PLACEHOLDERS.map((id) => (
         <section
           key={id}

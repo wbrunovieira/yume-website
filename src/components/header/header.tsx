@@ -135,7 +135,7 @@ export function Header() {
           {/* Glass surface: one clean layer, lit from above. */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 -z-20 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015))] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_60px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl backdrop-saturate-150 transition-[background-color] duration-700 ease-fluid group-data-[scrolled=true]/header:bg-black/55"
+            className="pointer-events-none absolute inset-0 -z-20 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015))] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_60px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl backdrop-saturate-150 transition-[background-color] duration-700 ease-fluid group-data-[scrolled=true]/header:bg-[#0a0a0a]/85"
           />
           <span aria-hidden className="island-border -z-10" />
           {/* Scroll progress along the lower edge. */}

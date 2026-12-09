@@ -35,6 +35,10 @@ export const STUDENT_AREA = {
 
 const CTA_MESSAGE = "Olá! Quero agendar uma aula experimental na Yume.";
 
+/** WhatsApp deep link with a pre-filled message. */
+export const whatsappUrl = (message: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
 /** Primary action: opens WhatsApp with a pre-filled message.
  *  Falls back to the on-page #agendar section while WHATSAPP_NUMBER is empty. */
 export const CTA = {
