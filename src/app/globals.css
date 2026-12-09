@@ -17,10 +17,11 @@
   --text-nav: clamp(0.9375rem, 0.88rem + 0.2vw, 1.0625rem);
   --text-lead: clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);
   --text-menu: clamp(2.5rem, 1.4rem + 5vw, 4.5rem);
-  --text-hero: clamp(4rem, 1.4rem + 11.5vw, 10.5rem);
+  --text-hero: clamp(3.75rem, min(18vw, 14.5vh), 11rem);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-barlow), var(--font-geist-sans), sans-serif;
+  --font-jp: var(--font-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Condensed, Geist, Geist_Mono, Noto_Serif_JP } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Header } from "@/components/header/header";
@@ -21,16 +21,24 @@ const barlow = Barlow_Condensed({
   style: ["normal", "italic"],
 });
 
+// Only used for the 夢 glyph in the hero; loaded on demand via unicode-range.
+const notoJp = Noto_Serif_JP({
+  variable: "--font-jp",
+  weight: "900",
+  preload: false,
+});
+
 export const metadata: Metadata = {
-  title: "Yume",
-  description: "Yume website",
+  title: "Yume Escola de Lutas | Osasco",
+  description:
+    "Jiu-Jitsu, Muay Thai, MMA, Taekwondo e Hapkido em Novo Osasco. Turmas infantis e adultas, aulas coletivas e particulares.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} ${barlow.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${barlow.variable} ${notoJp.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <div aria-hidden className="atmosphere" />

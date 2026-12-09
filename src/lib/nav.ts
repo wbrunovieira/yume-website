@@ -25,7 +25,7 @@ export const HOURS = {
 } as const;
 
 /** Digits only, with country code (e.g. "5511999999999"). Leave empty until the client provides it. */
-export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_NUMBER = "5511937414446";
 
 /** Student portal (Treino Aliado). Not live yet at the time of writing. */
 export const STUDENT_AREA = {
@@ -43,3 +43,6 @@ export const CTA = {
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(CTA_MESSAGE)}`
     : "#agendar",
 };
+
+/** Source: Instagram bio (@yumejiujitsu). */
+export const MODALITIES = ["Jiu-Jitsu", "Muay Thai", "MMA", "Taekwondo", "Hapkido"] as const;

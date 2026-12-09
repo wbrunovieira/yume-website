@@ -1,4 +1,4 @@
-import { Hero } from "@/components/hero";
+import { Hero } from "@/components/hero/hero";
 
 /* Temporary placeholders so the header's anchors/active state can be tested.
    Each one is replaced by its real section, one at a time. */

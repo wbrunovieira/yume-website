@@ -169,7 +169,7 @@ export function Header() {
                 className="size-full transition-transform duration-700 ease-fluid group-hover/logo:rotate-[10deg] group-hover/logo:scale-105"
               />
             </span>
-            <span data-brand-text className="flex flex-col whitespace-nowrap leading-none lg:hidden xl:flex">
+            <span data-brand-text className="hidden flex-col whitespace-nowrap leading-none min-[430px]:flex lg:hidden xl:flex">
               <span className="font-display text-[1.375rem] font-bold uppercase italic leading-[0.9] tracking-[0.03em] text-white">
                 Escola de Lutas
               </span>
