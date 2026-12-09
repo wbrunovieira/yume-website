@@ -7,6 +7,8 @@ import { CTA, MODALITIES } from "@/lib/nav";
 import { CtaButton } from "@/components/header/cta-button";
 import { scrollToHref } from "@/components/header/scroll-to";
 import { LogoSketch } from "./logo-sketch";
+import { GoogleG } from "@/components/reviews/reviews";
+import { GOOGLE_RATING } from "@/lib/reviews";
 
 const FACTS = [
   { title: "5 modalidades", text: "Jiu-Jitsu, Muay Thai, MMA, Taekwondo e Hapkido" },
@@ -28,7 +30,7 @@ export function Hero() {
           .from("[data-photo]", { scale: 1.12, opacity: 0, duration: 2.2, ease: "power3.out" }, 0)
           .from("[data-glyph]", { scale: 0.94, rotate: -6, duration: 3.2, ease: "power2.out" }, 0.2)
           .from("[data-sketch]", { drawSVG: "0%", duration: 2.8, ease: "power2.inOut", stagger: 0.12 }, 0.2)
-          .from("[data-tag]", { y: 16, opacity: 0, filter: "blur(6px)", duration: 0.9 }, 0.15)
+          .from("[data-tag]", { y: 16, opacity: 0, filter: "blur(6px)", duration: 0.9, stagger: 0.12 }, 0.15)
           .from("[data-line]", { yPercent: 112, rotate: 3, duration: 1.25, stagger: 0.11 }, 0.2)
           .from("[data-sub]", { y: 28, opacity: 0, filter: "blur(8px)", duration: 1.1 }, 0.75)
           .from("[data-action]", { y: 24, opacity: 0, filter: "blur(6px)", duration: 0.95, stagger: 0.1 }, 0.9)
@@ -158,13 +160,30 @@ export function Hero() {
 
       {/* ——— Copy ——— */}
       <div data-copy className="mx-auto flex w-full max-w-[88rem] flex-1 flex-col justify-center">
-        <p
-          data-tag
-          className="inline-flex w-max items-center gap-2.5 rounded-full bg-white/[0.05] px-4 py-2 text-eyebrow font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10"
-        >
-          <span className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(250,7,9,0.8)]" />
-          Yume Escola de Lutas · Novo Osasco
-        </p>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <p
+            data-tag
+            className="inline-flex w-max items-center gap-2.5 rounded-full bg-white/[0.05] px-4 py-2 text-eyebrow font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10"
+          >
+            <span className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(250,7,9,0.8)]" />
+            Yume Escola de Lutas · Novo Osasco
+          </p>
+          <a
+            data-tag
+            href="#avaliacoes"
+            onClick={(e) => {
+              if (scrollToHref("#avaliacoes")) e.preventDefault();
+            }}
+            className="inline-flex w-max items-center gap-2 rounded-full bg-white/[0.05] px-4 py-2 text-eyebrow font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10 transition-[background-color] duration-500 ease-fluid hover:bg-white/[0.12]"
+          >
+            <GoogleG className="size-3.5" />
+            <svg viewBox="0 0 20 20" className="size-3.5 text-[#fbbc05]" fill="currentColor" aria-hidden>
+              <path d="M10 1.6 12.6 7l5.9.8-4.3 4.1 1 5.8L10 14.9l-5.2 2.8 1-5.8L1.5 7.8 7.4 7 10 1.6Z" />
+            </svg>
+            {GOOGLE_RATING.value} no Google
+            <span className="text-white/60">· {GOOGLE_RATING.count} avaliações</span>
+          </a>
+        </div>
 
         <h1
           aria-label={`Treine ${MODALITIES.slice(0, -1).join(", ")} e ${MODALITIES.at(-1)} em Osasco`}
