@@ -1,44 +1,64 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { NAV_LINKS } from "@/lib/nav";
 import { scrollToHref } from "./scroll-to";
 
-/** Desktop navigation with a gliding hover pill and a text-roll effect. */
+/**
+ * Desktop navigation. One highlight pill rests on the current section,
+ * glides to whatever is hovered/focused, then returns. Transform-only.
+ */
 export function DesktopNav({ activeId }: { activeId: string | null }) {
   const list = useRef<HTMLUListElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
+
   useGSAP(() => () => gsap.killTweensOf(pill.current), { scope: list });
 
-  const glideTo = (el: HTMLElement) => {
-    // Transform-only: the pill is 100px wide and scaled to the link's width.
+  const glideTo = useCallback((el: HTMLElement | null, instant = false) => {
+    if (!pill.current || !list.current) return;
+    if (!el) {
+      gsap.to(pill.current, { opacity: 0, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+      return;
+    }
+    // The pill is 100px wide and scaled to the link's width (li carries GSAP
+    // transforms, so measure with rects instead of offsetLeft).
+    const x = el.getBoundingClientRect().left - list.current.getBoundingClientRect().left;
     const scaleX = el.offsetWidth / 100;
-    // li elements carry GSAP transforms, so offsetLeft is unreliable: measure against the list.
-    const x = el.getBoundingClientRect().left - (list.current?.getBoundingClientRect().left ?? 0);
-    const visible = Number(gsap.getProperty(pill.current, "opacity")) > 0.05;
-    if (!visible) gsap.set(pill.current, { x, scaleX });
+    const hidden = Number(gsap.getProperty(pill.current, "opacity")) < 0.05;
+    if (hidden || instant) gsap.set(pill.current, { x, scaleX });
     gsap.to(pill.current, {
       x,
       scaleX,
       opacity: 1,
-      duration: 0.55,
+      duration: instant ? 0 : 0.6,
       ease: "power3.out",
       overwrite: "auto",
     });
-  };
+  }, []);
 
-  const hide = () => {
-    gsap.to(pill.current, { opacity: 0, duration: 0.3, ease: "power2.out" });
-  };
+  const rest = useCallback(
+    (instant = false) =>
+      glideTo(list.current?.querySelector<HTMLElement>("a[aria-current]") ?? null, instant),
+    [glideTo],
+  );
+
+  // Follow the active section, and stay aligned when fonts load or the bar resizes.
+  useEffect(() => {
+    rest();
+    if (!list.current) return;
+    const observer = new ResizeObserver(() => rest(true));
+    observer.observe(list.current);
+    return () => observer.disconnect();
+  }, [activeId, rest]);
 
   return (
-    <nav aria-label="Principal" className="hidden justify-self-center lg:block">
-      <ul ref={list} onMouseLeave={hide} className="relative flex items-center gap-1">
+    <nav aria-label="Principal" className="hidden lg:block">
+      <ul ref={list} onMouseLeave={() => rest()} className="relative flex items-center">
         <span
           ref={pill}
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-[100px] origin-left rounded-full bg-gradient-to-b from-white/[0.13] to-white/[0.04] opacity-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[100px] origin-left rounded-full bg-white/[0.09] opacity-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_0_0_0_1px_rgba(255,255,255,0.06)]"
         />
         {NAV_LINKS.map((link) => {
           const active = activeId === link.href;
@@ -49,14 +69,18 @@ export function DesktopNav({ activeId }: { activeId: string | null }) {
                 aria-current={active ? "location" : undefined}
                 onMouseEnter={(e) => glideTo(e.currentTarget)}
                 onFocus={(e) => glideTo(e.currentTarget)}
-                onBlur={hide}
+                onBlur={() => rest()}
                 onClick={(e) => {
                   if (scrollToHref(link.href)) e.preventDefault();
                 }}
-                className="group relative block rounded-full px-3 py-2.5 text-nav font-medium xl:px-4"
+                className="group relative block rounded-full px-4 py-2.5 text-nav font-medium"
               >
                 <span className="relative block overflow-hidden">
-                  <span className="block text-white/70 transition-transform duration-500 ease-fluid group-hover:-translate-y-full">
+                  <span
+                    className={`block transition-[transform,color] duration-500 ease-fluid group-hover:-translate-y-full ${
+                      active ? "text-white" : "text-white/70"
+                    }`}
+                  >
                     {link.label}
                   </span>
                   <span
@@ -66,12 +90,6 @@ export function DesktopNav({ activeId }: { activeId: string | null }) {
                     {link.label}
                   </span>
                 </span>
-                <span
-                  aria-hidden
-                  className={`absolute bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(250,7,9,0.8)] transition-transform duration-500 ease-fluid ${
-                    active ? "scale-100" : "scale-0"
-                  }`}
-                />
               </a>
             </li>
           );

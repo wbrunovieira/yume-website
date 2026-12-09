@@ -77,7 +77,7 @@ export function MobileMenu({ open, activeId, onNavigate }: Props) {
       aria-label="Menu"
       inert={!open}
       style={{ visibility: "hidden" }}
-      className="fixed inset-0 z-0 flex flex-col bg-[#070707]/95 px-6 pb-8 pt-28 backdrop-blur-3xl lg:hidden"
+      className="fixed inset-0 z-0 flex flex-col bg-[#070707] px-6 pb-8 pt-28 lg:hidden"
     >
       {/* Mesh gradient: two red orbs and a warm floor glow. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -96,11 +96,11 @@ export function MobileMenu({ open, activeId, onNavigate }: Props) {
                 e.preventDefault();
                 onNavigate(link.href);
               }}
-              className="group flex items-baseline gap-4 overflow-hidden py-3.5"
+              className="group flex items-baseline gap-4 overflow-hidden py-3"
             >
               <span data-menu-line className="flex w-full items-center justify-between gap-4">
                 <span
-                  className={`text-menu font-semibold leading-none tracking-tight transition-colors group-active:text-brand ${
+                  className={`font-display text-menu font-bold uppercase italic leading-[0.95] tracking-[0.01em] transition-colors group-active:text-brand ${
                     activeId === link.href
                       ? "text-brand"
                       : "bg-gradient-to-b from-white to-white/65 bg-clip-text text-transparent"
@@ -127,7 +127,7 @@ export function MobileMenu({ open, activeId, onNavigate }: Props) {
         ))}
       </ul>
 
-      <div className="relative flex flex-col gap-6">
+      <div className="relative mt-8 flex flex-col gap-5">
         <div data-menu-foot>
           <CtaButton href={CTA.href} size="lg" onNavigate={() => onNavigate(CTA.href)} className="w-full justify-center">
             {CTA.label}

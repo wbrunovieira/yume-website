@@ -6,7 +6,7 @@ export const NAV_LINKS = [
   { label: "Contato", href: "#contato" },
 ] as const;
 
-export const CTA = { label: "Aula experimental", href: "#agendar" } as const;
+
 
 export const SCHOOL = {
   name: "Yume Escola de Lutas",
@@ -32,3 +32,14 @@ export const STUDENT_AREA = {
   label: "Área do aluno",
   href: "https://yume.treinoaliado.com.br/",
 } as const;
+
+const CTA_MESSAGE = "Olá! Quero agendar uma aula experimental na Yume.";
+
+/** Primary action: opens WhatsApp with a pre-filled message.
+ *  Falls back to the on-page #agendar section while WHATSAPP_NUMBER is empty. */
+export const CTA = {
+  label: "Aula experimental",
+  href: WHATSAPP_NUMBER
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(CTA_MESSAGE)}`
+    : "#agendar",
+};

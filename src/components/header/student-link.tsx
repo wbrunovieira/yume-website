@@ -21,7 +21,7 @@ function UserIcon() {
   );
 }
 
-/** Secondary action. Icon-only pill that grows a label on very wide screens. */
+/** Secondary action: icon-only pill (label lives in aria-label/title and in the mobile menu). */
 export function StudentLink({ variant = "compact" }: { variant?: "compact" | "block" }) {
   if (variant === "block") {
     return (
@@ -44,10 +44,9 @@ export function StudentLink({ variant = "compact" }: { variant?: "compact" | "bl
       rel="noopener noreferrer"
       aria-label={`${STUDENT_AREA.label} (abre em nova aba)`}
       title={STUDENT_AREA.label}
-      className={`${base} h-12 min-w-12 min-[1536px]:px-5 min-[1536px]:text-nav`}
+      className={`${base} size-11`}
     >
       <UserIcon />
-      <span className="hidden min-[1536px]:inline">{STUDENT_AREA.label}</span>
     </a>
   );
 }
