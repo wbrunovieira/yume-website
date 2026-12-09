@@ -226,13 +226,13 @@ export function Hero() {
           </div>
           <div data-action>
             <a
-              href="#modalidades"
+              href="#turmas"
               onClick={(e) => {
-                if (scrollToHref("#modalidades")) e.preventDefault();
+                if (scrollToHref("#turmas")) e.preventDefault();
               }}
               className="group inline-flex h-14 w-full items-center justify-between gap-4 rounded-full bg-white/[0.04] pl-7 pr-2 text-lg font-medium text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/15 transition-[background-color,box-shadow,scale] duration-500 ease-fluid hover:bg-white/[0.08] hover:ring-white/30 active:scale-[0.98] sm:w-auto"
             >
-              Ver modalidades
+              Ver turmas
               <span className="grid size-10 place-items-center rounded-full bg-white/[0.07] ring-1 ring-white/10 transition-transform duration-500 ease-fluid group-hover:translate-y-0.5">
                 <svg
                   aria-hidden

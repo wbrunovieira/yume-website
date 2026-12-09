@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { MODALITY_LIST } from "@/lib/modalities";
+import { MODALITY_LIST, TURMA_EVENT, type TurmaChoice } from "@/lib/modalities";
 import { whatsappUrl } from "@/lib/nav";
 import { CtaButton } from "@/components/header/cta-button";
 
@@ -116,6 +116,17 @@ export function Modalities() {
     if (turma && !audiences.includes(turma)) setTurma(null);
   };
 
+  /* A card in "Nossas turmas" pre-fills modality and class. */
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const { slug: next, audience } = (e as CustomEvent<TurmaChoice>).detail;
+      setSlug(next);
+      setTurma(audience);
+    };
+    window.addEventListener(TURMA_EVENT, onPick);
+    return () => window.removeEventListener(TURMA_EVENT, onPick);
+  }, []);
+
   /* Scroll reveals. */
   useGSAP(
     () => {
@@ -205,7 +216,7 @@ export function Modalities() {
   );
 
   return (
-    <section id="modalidades" ref={root} className="relative px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
+    <section id="agendar" ref={root} className="relative px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
       <div className="mx-auto max-w-[88rem]">
         {/* ——— Header ——— */}
         <div data-head className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -215,7 +226,7 @@ export function Modalities() {
               className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.05] px-4 py-2 text-eyebrow font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10"
             >
               <span className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(250,7,9,0.8)]" />
-              Modalidades e agendamento
+              Agendamento
             </p>
             <h2
               data-heading
@@ -231,7 +242,7 @@ export function Modalities() {
         </div>
 
         {/* ——— Composer ——— */}
-        <div id="agendar" data-composer className="mt-14 grid gap-14 sm:mt-20 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+        <div data-composer className="mt-14 grid gap-14 sm:mt-20 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <div className="flex flex-col gap-14 lg:col-span-7">
             {/* 1 — Modality */}
             <Step n={1} title="Qual modalidade você quer treinar?">

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 
-/* Copy source: the "Sobre", "Diferenciais" and "Metodologia" blocks of the client's current site. */
+/* Copy source: the "Sobre" and "Diferenciais" blocks of the client's current site. */
 const VALUES = ["Disciplina", "Evolução", "Transformação"];
 
 const COMMITMENTS = [
@@ -33,21 +33,6 @@ const PILLARS = [
     title: "Excelência",
     text: "Instrutores qualificados, metodologia organizada e acompanhamento próximo.",
     icon: <path d="M12 3.5 14.5 9l6 .7-4.5 4 1.3 5.8L12 16.6l-5.3 2.9L8 13.7l-4.5-4 6-.7L12 3.5Z" />,
-  },
-];
-
-const STEPS = [
-  {
-    title: "Ensino progressivo",
-    text: "Aprendizado estruturado do básico ao avançado, respeitando o ritmo de cada aluno.",
-  },
-  {
-    title: "Técnica e base",
-    text: "Posições, movimentação, defesa, controle, finalizações e disciplina.",
-  },
-  {
-    title: "Evolução contínua",
-    text: "Acompanhamento constante para fortalecer a evolução técnica, física e mental.",
   },
 ];
 
@@ -137,32 +122,13 @@ export function About() {
           })
           .from("[data-pillar-rule]", { scaleX: 0, transformOrigin: "left", duration: 1.2, ease: "power3.inOut", stagger: 0.1 })
           .from("[data-pillar]", { y: 36, opacity: 0, filter: "blur(8px)", duration: 1, stagger: 0.1 }, 0.15);
-
-        /* Method: the red line travels through the three steps with the scroll. */
-        gsap.from("[data-method]", {
-          y: 48,
-          opacity: 0,
-          filter: "blur(10px)",
-          duration: 1.2,
-          ease: "power4.out",
-          scrollTrigger: { trigger: "[data-method]", start: "top 85%", once: true },
-        });
-        gsap.fromTo(
-          "[data-method-line]",
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: { trigger: "[data-method]", start: "top 75%", end: "bottom 60%", scrub: 0.6 },
-          },
-        );
       });
     },
     { scope: root },
   );
 
   return (
-    <section id="sobre" ref={root} className="relative overflow-x-clip py-28 sm:py-36 lg:py-44">
+    <section id="sobre" ref={root} className="relative overflow-x-clip pt-28 sm:pt-36 lg:pt-44">
       {/* ——— Values marquee ——— */}
       <div data-marquee-wrap className="-rotate-2">
         <p className="sr-only">{VALUES.join(", ")}</p>
@@ -250,48 +216,6 @@ export function About() {
             </li>
           ))}
         </ul>
-
-        {/* ——— Method ——— */}
-        <div
-          data-method
-          className="mt-24 rounded-[2rem] bg-white/[0.04] p-1.5 ring-1 ring-white/10 sm:mt-32"
-        >
-          <div className="relative overflow-hidden rounded-[calc(2rem-0.375rem)] bg-[#0d0d0d] px-6 py-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] sm:px-10 sm:py-14 lg:px-14">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(250,7,9,0.22),transparent)]"
-            />
-            <div className="relative grid gap-6 lg:grid-cols-12 lg:items-end">
-              <h3 className="font-display text-[clamp(2rem,1.3rem+2.6vw,3.5rem)] font-extrabold uppercase italic leading-[0.95] text-white lg:col-span-7">
-                Um caminho seguro para evoluir.
-              </h3>
-              <p className="max-w-[28rem] leading-relaxed text-white/60 lg:col-span-5">
-                Construímos uma base sólida e acompanhamos cada etapa do seu desenvolvimento
-                técnico, físico e mental.
-              </p>
-            </div>
-
-            <div className="relative mt-12 sm:mt-16">
-              <span aria-hidden className="absolute inset-x-0 top-0 hidden h-px bg-white/12 lg:block" />
-              <span
-                data-method-line
-                aria-hidden
-                className="absolute inset-x-0 top-0 hidden h-px origin-left bg-gradient-to-r from-brand via-brand to-[#ff6a5e] shadow-[0_0_14px_1px_rgba(250,7,9,0.7)] lg:block"
-              />
-              <ol className="grid gap-10 lg:grid-cols-3 lg:gap-12">
-                {STEPS.map((s, i) => (
-                  <li key={s.title} className="lg:pt-9">
-                    <span className="font-display text-6xl font-extrabold italic leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(250,7,9,0.9)]">
-                      {i + 1}
-                    </span>
-                    <h4 className="mt-4 text-xl font-medium text-white">{s.title}</h4>
-                    <p className="mt-2 max-w-[24rem] leading-relaxed text-white/60">{s.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

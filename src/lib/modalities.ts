@@ -73,3 +73,29 @@ export const MODALITY_LIST: Modality[] = [
     audiences: ["Adulto", "Kids"],
   },
 ];
+
+/** Fired by a class card so the booking composer starts with that class selected. */
+export const TURMA_EVENT = "yume:turma";
+export type TurmaChoice = { slug: string; audience: string | null };
+
+export type Turma = TurmaChoice & {
+  modality: string;
+  /** Instagram stills, placeholders until the client sends originals. */
+  photo?: { src: string; alt: string };
+};
+
+const TURMA_PHOTOS: Record<string, { src: string; alt: string }> = {
+  "jiu-jitsu/Adulto": { src: "/turmas/jiu-jitsu-adulto.jpg", alt: "Dois professores de kimono preto no tatame da Yume" },
+  "jiu-jitsu/Kids": { src: "/turmas/jiu-jitsu-kids.jpg", alt: "Crianças de kimono sentadas em roda no tatame" },
+  "muay-thai/Adulto": { src: "/turmas/muay-thai-adulto.jpg", alt: "Alunas treinando com aparadores na aula de muay thai" },
+};
+
+/** The nine classes listed under "Nossas turmas" on the client's current site. */
+export const TURMAS: Turma[] = MODALITY_LIST.flatMap((m) =>
+  (m.audiences.length > 0 ? m.audiences : [null]).map((audience) => ({
+    slug: m.slug,
+    modality: m.name,
+    audience,
+    photo: TURMA_PHOTOS[`${m.slug}/${audience}`],
+  })),
+);

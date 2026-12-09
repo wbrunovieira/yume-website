@@ -1,5 +1,7 @@
 import { Hero } from "@/components/hero/hero";
 import { About } from "@/components/about/about";
+import { Method } from "@/components/method/method";
+import { Turmas } from "@/components/turmas/turmas";
 import { Modalities } from "@/components/modalities/modalities";
 import { StructuredData } from "@/components/structured-data";
 
@@ -13,6 +15,8 @@ export default function Home() {
       <StructuredData />
       <Hero />
       <About />
+      <Method />
+      <Turmas />
       <Modalities />
       {PLACEHOLDERS.map((id) => (
         <section
