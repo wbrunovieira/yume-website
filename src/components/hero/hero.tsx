@@ -54,21 +54,21 @@ export function Hero() {
         words.forEach((word, i) => {
           const current = charsOf(word);
           const next = charsOf(words[(i + 1) % words.length]);
-          t += 1.9; // hold the finished word
+          t += 2.6; // hold the finished word
           for (let k = current.length - 1; k >= 0; k--) {
             typer.call(() => {
               current[k].style.opacity = "0";
               place(current[k - 1]);
             }, undefined, t);
-            t += 0.04;
+            t += 0.07;
           }
-          t += 0.28;
+          t += 0.45;
           next.forEach((char) => {
             typer.call(() => {
               char.style.opacity = "1";
               place(char);
             }, undefined, t);
-            t += 0.075;
+            t += 0.16;
           });
         });
         typer.to({}, { duration: 0.01 }, t);
