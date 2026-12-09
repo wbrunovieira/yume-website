@@ -25,3 +25,9 @@ export const HOURS = {
 
 /** Digits only, with country code (e.g. "5511999999999"). Leave empty until the client provides it. */
 export const WHATSAPP_NUMBER = "";
+
+/** Student portal (Treino Aliado). Not live yet at the time of writing. */
+export const STUDENT_AREA = {
+  label: "Área do aluno",
+  href: "https://yume.treinoaliado.com.br/",
+} as const;

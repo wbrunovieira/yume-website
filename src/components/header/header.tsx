@@ -9,6 +9,7 @@ import { CtaButton } from "./cta-button";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
 import { OpenStatus } from "./open-status";
+import { StudentLink } from "./student-link";
 import { isAutoScrolling, scrollToHref, scrollToTop } from "./scroll-to";
 import { useActiveSection } from "./use-active-section";
 
@@ -41,8 +42,8 @@ export function Header() {
           .from("[data-bar]", { yPercent: -140, opacity: 0, duration: 1.1 })
           .from("[data-logo]", { scale: 0.55, rotate: -40, opacity: 0, duration: 1.1 }, "-=0.85")
           .from("[data-brand-text]", { x: -12, opacity: 0, duration: 0.9 }, "-=0.8")
-          .from("[data-nav-item]", { y: -16, opacity: 0, duration: 0.8, stagger: 0.07 }, "-=0.8")
-          .from("[data-cta]", { x: 28, opacity: 0, duration: 0.9 }, "-=0.75");
+          .from("[data-nav-item]", { y: -16, opacity: 0, filter: "blur(6px)", duration: 0.9, stagger: 0.07 }, "-=0.8")
+          .from("[data-cta]", { x: 28, opacity: 0, filter: "blur(6px)", duration: 1, stagger: 0.1 }, "-=0.75");
 
         // Hide on scroll down / show on scroll up (skipped for reduced motion,
         // and never while a link-click scroll is in flight).
@@ -152,15 +153,29 @@ export function Header() {
       <MobileMenu open={open} activeId={activeId} onNavigate={navigateFromMenu} />
 
       <div data-bar className="relative z-10 mx-auto max-w-[80rem] px-3 pt-3 sm:px-5 sm:pt-4">
-        <div className="relative flex h-[4.75rem] items-center justify-between gap-4 px-3 sm:h-20 sm:px-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          {/* Glass background: compositor-only transitions (opacity/transform). */}
+        <div className="relative flex h-20 items-center justify-between gap-4 px-4 sm:h-[5.5rem] sm:px-6 lg:grid lg:grid-cols-[auto_1fr_auto] xl:grid-cols-[1fr_auto_1fr]">
+          {/* Double bezel — outer shell: hairline ring + frosted glass. Transform/opacity only. */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 origin-top scale-[1.03] rounded-full border border-white/10 bg-black/60 opacity-0 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform] duration-700 ease-out-expo group-data-[scrolled=true]/header:scale-100 group-data-[scrolled=true]/header:opacity-100"
+            className="pointer-events-none absolute inset-0 -z-20 origin-top scale-[1.03] rounded-full bg-white/[0.035] opacity-0 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.95)] ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,transform] duration-700 ease-fluid group-data-[scrolled=true]/header:scale-100 group-data-[scrolled=true]/header:opacity-100"
+          />
+          {/* Inner core: vertical gradient + inset top highlight. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-1.5 -z-10 origin-top scale-[1.02] rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.09)_0%,rgba(14,14,14,0.78)_55%,rgba(8,8,8,0.9)_100%)] opacity-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16)] transition-[opacity,transform] duration-700 ease-fluid group-data-[scrolled=true]/header:scale-100 group-data-[scrolled=true]/header:opacity-100"
+          />
+          {/* Light catches the top edge; red ember glows at the bottom. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-14 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-0 transition-opacity duration-700 group-data-[scrolled=true]/header:opacity-100"
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-16 -bottom-px -z-10 h-px bg-gradient-to-r from-transparent via-brand to-transparent opacity-0 transition-opacity duration-700 group-data-[scrolled=true]/header:opacity-70"
+            className="pointer-events-none absolute inset-x-16 -bottom-px -z-10 h-px bg-gradient-to-r from-transparent via-brand to-transparent opacity-0 transition-opacity duration-700 group-data-[scrolled=true]/header:opacity-80"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-24 -bottom-6 -z-30 h-10 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(250,7,9,0.28),transparent_75%)] opacity-0 blur-md transition-opacity duration-700 group-data-[scrolled=true]/header:opacity-100"
           />
 
           <a
@@ -172,7 +187,10 @@ export function Header() {
             }}
             className="group/logo flex items-center gap-3 justify-self-start sm:gap-4"
           >
-            <span data-logo className="block size-14 shrink-0 sm:size-16">
+            <span
+              data-logo
+              className="relative block size-14 shrink-0 before:absolute before:-inset-3 before:-z-10 before:rounded-full before:bg-[radial-gradient(circle,rgba(250,7,9,0.4),transparent_68%)] before:opacity-0 before:transition-opacity before:duration-700 group-hover/logo:before:opacity-100 sm:size-16"
+            >
               <Image
                 src="/brand/yume-logo.webp"
                 alt=""
@@ -180,10 +198,10 @@ export function Header() {
                 height={1474}
                 preload
                 sizes="64px"
-                className="size-full transition-transform duration-700 ease-out-expo group-hover/logo:rotate-[12deg] group-hover/logo:scale-110"
+                className="size-full transition-transform duration-700 ease-fluid group-hover/logo:rotate-[12deg] group-hover/logo:scale-110"
               />
             </span>
-            <span data-brand-text className="flex flex-col whitespace-nowrap leading-none">
+            <span data-brand-text className="flex flex-col whitespace-nowrap leading-none lg:hidden xl:flex">
               <span className="text-[0.8125rem] font-semibold uppercase tracking-[0.2em] text-white sm:text-[0.875rem]">
                 Escola de Lutas
               </span>
@@ -200,6 +218,9 @@ export function Header() {
               <OpenStatus />
             </div>
 
+            <div data-cta className="hidden lg:block">
+              <StudentLink />
+            </div>
             <div data-cta className="hidden lg:block">
               <CtaButton href={CTA.href}>{CTA.label}</CtaButton>
             </div>
@@ -225,16 +246,16 @@ export function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}
-              className="relative z-10 grid size-12 place-items-center rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md transition-colors hover:bg-white/10 lg:hidden"
+              className="relative z-10 grid size-12 place-items-center rounded-full bg-gradient-to-b from-white/[0.09] to-white/[0.02] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ring-1 ring-white/15 transition-[background-color,scale] duration-500 ease-fluid hover:ring-white/35 active:scale-[0.96] lg:hidden"
             >
               <span aria-hidden className="relative block h-3 w-5">
                 <span
-                  className={`absolute left-0 h-[1.5px] w-full rounded bg-white transition-all duration-500 ease-out-expo ${
+                  className={`absolute left-0 h-[1.5px] w-full rounded bg-white transition-all duration-500 ease-fluid ${
                     open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
                   }`}
                 />
                 <span
-                  className={`absolute left-0 h-[1.5px] w-full rounded bg-white transition-all duration-500 ease-out-expo ${
+                  className={`absolute left-0 h-[1.5px] w-full rounded bg-white transition-all duration-500 ease-fluid ${
                     open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"
                   }`}
                 />
