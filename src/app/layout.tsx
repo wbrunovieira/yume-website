@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE, SITE_URL } from "@/lib/site";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Header } from "@/components/header/header";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           {children}
         </SmoothScroll>
+        <WhatsAppFloat />
       </body>
     </html>
   );
