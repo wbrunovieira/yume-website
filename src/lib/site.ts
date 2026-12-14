@@ -5,6 +5,10 @@ export const SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
+/** Preview hosts (temporary subdomain, Vercel URLs, local) must stay out of search engines.
+ *  Indexing switches on by itself once NEXT_PUBLIC_SITE_URL points at the client's own domain. */
+export const IS_PREVIEW = /wbdigitalsolutions\.com|vercel\.app|localhost/.test(SITE_URL);
+
 export const SITE = {
   name: "Yume Escola de Lutas",
   title: "Jiu-Jitsu, Muay Thai e MMA em Osasco | Yume Escola de Lutas",

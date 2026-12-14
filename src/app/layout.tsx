@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { SITE, SITE_URL } from "@/lib/site";
+import { IS_PREVIEW, SITE, SITE_URL } from "@/lib/site";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Header } from "@/components/header/header";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
-  robots: { index: true, follow: true },
+  robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
