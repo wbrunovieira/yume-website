@@ -32,6 +32,7 @@ html {
 
 body {
   background: transparent;
+  overflow-x: clip;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }

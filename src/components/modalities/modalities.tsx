@@ -50,7 +50,7 @@ function Chip({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`group/chip inline-flex min-h-12 flex-col items-start justify-center rounded-2xl px-5 py-2.5 text-left text-base font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 transition-[background-color,color,box-shadow,scale] duration-500 ease-fluid active:scale-[0.96] ${
+      className={`group/chip inline-flex min-h-12 flex-col items-start justify-center min-w-0 rounded-2xl px-3.5 py-2.5 text-left text-base sm:px-5 font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 transition-[background-color,color,box-shadow,scale] duration-500 ease-fluid active:scale-[0.96] ${
         selected
           ? "bg-[linear-gradient(180deg,#e80f09_0%,#bd0500_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-12px_rgba(250,7,9,0.8)] ring-white/20"
           : "bg-white/[0.05] text-white/85 ring-white/12 hover:bg-white/[0.1] hover:ring-white/30"
@@ -216,7 +216,7 @@ export function Modalities() {
   );
 
   return (
-    <section id="agendar" ref={root} className="relative px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
+    <section id="agendar" ref={root} className="relative overflow-x-clip px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
       <div className="mx-auto max-w-[88rem]">
         {/* ——— Header ——— */}
         <div data-head className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -344,7 +344,7 @@ export function Modalities() {
 
             {/* 3 — Days */}
             <Step n={modality.audiences.length > 0 ? 3 : 2} title="Quais dias ficam melhores?">
-              <div className="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap">
+              <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
                 {DAYS.map((d) => (
                   <Chip
                     key={d.id}
@@ -362,7 +362,7 @@ export function Modalities() {
 
             {/* 4 — Period */}
             <Step n={modality.audiences.length > 0 ? 4 : 3} title="Em que período?">
-              <div className="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap">
+              <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
                 {PERIODS.map((p) => (
                   <Chip
                     key={p.id}

@@ -11,7 +11,7 @@ export const IS_PREVIEW = /wbdigitalsolutions\.com|vercel\.app|localhost/.test(S
 
 export const SITE = {
   name: "Yume Escola de Lutas",
-  title: "Jiu-Jitsu, Muay Thai e MMA em Osasco | Yume Escola de Lutas",
+  title: "Escola de Lutas em Osasco: Jiu-Jitsu, Muay Thai, MMA, Taekwondo e Hapkido | Yume",
   description:
     "Escola de lutas em Novo Osasco: Jiu-Jitsu, Muay Thai, MMA, Taekwondo e Hapkido para crianças e adultos. Aulas coletivas e particulares. Agende sua aula experimental pelo WhatsApp.",
   phone: "+5511937414446",

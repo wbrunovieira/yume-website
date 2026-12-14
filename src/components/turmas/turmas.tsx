@@ -76,7 +76,7 @@ export function Turmas() {
   );
 
   return (
-    <section id="turmas" ref={root} className="relative px-5 pb-10 sm:px-8 lg:px-12">
+    <section id="turmas" ref={root} className="relative overflow-x-clip px-5 pb-10 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-[88rem]">
         <div data-head className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">

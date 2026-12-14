@@ -129,7 +129,7 @@ export function About() {
   );
 
   return (
-    <section id="sobre" ref={root} className="relative isolate overflow-x-clip pt-28 sm:pt-36 lg:pt-44">
+    <section id="sobre" ref={root} className="relative overflow-x-clip isolate overflow-x-clip pt-28 sm:pt-36 lg:pt-44">
       <SectionSketch side="left" className="top-[62%]" />
       {/* ——— Values marquee ——— */}
       <div data-marquee-wrap className="-rotate-2">

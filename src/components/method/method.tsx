@@ -85,7 +85,7 @@ export function Method() {
   );
 
   return (
-    <section id="metodologia" ref={root} className="relative px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
+    <section id="metodologia" ref={root} className="relative overflow-x-clip px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-44">
       <div className="mx-auto max-w-[88rem]">
         <div data-head className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
@@ -141,12 +141,12 @@ export function Method() {
             />
             <ol className="flex flex-col gap-12">
               {STEPS.map((s, i) => (
-                <li key={s.title} data-step className="relative grid grid-cols-[3.5rem_1fr] gap-5">
+                <li key={s.title} data-step className="relative grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 sm:gap-5">
                   <span className="grid size-14 place-items-center rounded-full bg-[#0d0d0d] font-display text-2xl font-extrabold italic text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-brand/60">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="pt-1">
-                    <h3 className="font-display text-4xl font-extrabold uppercase italic leading-none text-white">
+                    <h3 className="font-display text-[2rem] font-extrabold uppercase italic leading-none text-balance text-white sm:text-4xl">
                       {s.title}
                     </h3>
                     <p className="mt-3 max-w-[26rem] leading-relaxed text-white/60">{s.text}</p>
