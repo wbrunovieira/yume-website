@@ -157,7 +157,7 @@ export function Header() {
             {/* Medallion: deliberately larger than the bar, breaking its outline. */}
             <span
               data-logo
-              className="relative -my-3 block size-[4.75rem] shrink-0 drop-shadow-[0_10px_24px_rgba(250,7,9,0.45)] before:absolute before:-inset-2 before:-z-10 before:rounded-full before:bg-[radial-gradient(circle,rgba(250,7,9,0.55),transparent_68%)] before:opacity-0 before:transition-opacity before:duration-700 group-hover/logo:before:opacity-100 lg:size-[5.25rem]"
+              className="relative -my-3 block size-[3.75rem] shrink-0 sm:size-[4.75rem] drop-shadow-[0_10px_24px_rgba(250,7,9,0.45)] before:absolute before:-inset-2 before:-z-10 before:rounded-full before:bg-[radial-gradient(circle,rgba(250,7,9,0.55),transparent_68%)] before:opacity-0 before:transition-opacity before:duration-700 group-hover/logo:before:opacity-100 lg:size-[5.25rem]"
             >
               <Image
                 src="/brand/yume-logo.webp"

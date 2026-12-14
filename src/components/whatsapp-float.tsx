@@ -14,15 +14,20 @@ export function WhatsAppGlyph({ className = "" }: { className?: string }) {
 
 /**
  * Classic floating WhatsApp button, bottom-right.
- * Always reachable; slides in once the hero has finished its entrance.
+ * Hidden on the hero (which has its own WhatsApp CTA); slides in once the visitor scrolls on.
  */
 export function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
 
-  // Enter after the hero's opening sequence so it doesn't compete with it.
+  // The hero has its own WhatsApp button: show this one once the visitor scrolls past it.
   useEffect(() => {
-    const id = window.setTimeout(() => setVisible(true), 1800);
-    return () => window.clearTimeout(id);
+    const hero = document.getElementById("inicio");
+    if (!hero) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio < 0.5), {
+      threshold: [0, 0.5, 1],
+    });
+    io.observe(hero);
+    return () => io.disconnect();
   }, []);
 
   if (!WHATSAPP_NUMBER) return null;

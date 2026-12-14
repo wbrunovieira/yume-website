@@ -68,16 +68,16 @@ function Chip({
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <div data-step className="grid gap-4 sm:grid-cols-[2.75rem_1fr] sm:gap-5">
+    <div data-step className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[2.75rem_minmax(0,1fr)] sm:gap-x-5">
       <span
         aria-hidden
-        className="grid size-9 place-items-center rounded-full bg-white/[0.06] font-display text-lg font-bold italic text-white/80 ring-1 ring-white/12"
+        className="grid size-9 place-items-center rounded-full bg-white/[0.06] font-display text-lg max-sm:mt-[-0.1rem] font-bold italic text-white/80 ring-1 ring-white/12"
       >
         {n}
       </span>
-      <div>
-        <h3 className="pt-1 text-lg font-medium text-white">{title}</h3>
-        <div className="mt-4">{children}</div>
+      <div className="contents sm:block">
+        <h3 className="self-center text-lg font-medium leading-snug text-white sm:pt-1">{title}</h3>
+        <div className="col-span-2 mt-4 sm:col-span-1">{children}</div>
       </div>
     </div>
   );

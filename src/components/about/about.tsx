@@ -189,9 +189,9 @@ export function About() {
         </div>
 
         {/* ——— Pillars ——— */}
-        <ul data-pillars className="mt-24 grid gap-x-8 gap-y-12 sm:mt-32 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-pillars className="mt-20 grid grid-cols-2 gap-x-5 gap-y-10 sm:mt-32 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
           {PILLARS.map((p) => (
-            <li key={p.title} className="group/pillar relative pt-7">
+            <li key={p.title} className="group/pillar relative pt-5 sm:pt-7">
               <span data-pillar-rule aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/20" />
               <span
                 aria-hidden
@@ -200,7 +200,7 @@ export function About() {
               <div data-pillar>
                 <svg
                   viewBox="0 0 24 24"
-                  className="size-8 text-brand transition-[translate] duration-700 ease-fluid group-hover/pillar:-translate-y-1"
+                  className="size-6 text-brand transition sm:size-8-[translate] duration-700 ease-fluid group-hover/pillar:-translate-y-1"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.1"
@@ -210,10 +210,10 @@ export function About() {
                 >
                   {p.icon}
                 </svg>
-                <h3 className="mt-6 font-display text-4xl font-extrabold uppercase italic leading-none text-white">
+                <h3 className="mt-4 font-display text-[1.7rem] font-extrabold uppercase italic leading-none text-white sm:mt-6 sm:text-4xl">
                   {p.title}
                 </h3>
-                <p className="mt-3 max-w-[22rem] leading-relaxed text-white/60">{p.text}</p>
+                <p className="mt-2.5 max-w-[22rem] text-[0.9375rem] leading-relaxed text-white/60 sm:mt-3 sm:text-base">{p.text}</p>
               </div>
             </li>
           ))}

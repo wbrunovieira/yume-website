@@ -16,9 +16,9 @@ function pick(turma: Turma) {
   if (!scrollToHref("#agendar")) document.getElementById("agendar")?.scrollIntoView();
 }
 
-function Arrow() {
+function Arrow({ className = "" }: { className?: string }) {
   return (
-    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 transition-[background-color,translate,scale] duration-500 ease-fluid group-hover/card:translate-x-1 group-hover/card:scale-105 group-hover/card:bg-brand-strong">
+    <span className={`grid size-10 shrink-0 ${className} place-items-center rounded-full bg-white/10 ring-1 ring-white/15 transition-[background-color,translate,scale] duration-500 ease-fluid group-hover/card:translate-x-1 group-hover/card:scale-105 group-hover/card:bg-brand-strong`}>
       <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M3 8h10M9 4l4 4-4 4" />
       </svg>
@@ -101,9 +101,9 @@ export function Turmas() {
         </div>
 
         {/* ——— Classes with a photo ——— */}
-        <ul className="mt-14 grid gap-5 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-20 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {withPhoto.map((t) => (
-            <li key={`${t.slug}-${t.audience}`} data-card className="last:sm:max-lg:col-span-2">
+            <li key={`${t.slug}-${t.audience}`} data-card className="w-[78%] shrink-0 snap-start sm:w-auto last:sm:max-lg:col-span-2">
               <button
                 type="button"
                 onClick={() => pick(t)}
@@ -115,14 +115,14 @@ export function Turmas() {
                       src={t.photo!.src}
                       alt={t.photo!.alt}
                       fill
-                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw"
                       className="object-cover grayscale-[0.55] transition-[filter,scale] duration-[900ms] ease-fluid group-hover/card:scale-[1.04] group-hover/card:grayscale-0"
                     />
                   </span>
                   <span className="absolute inset-0 bg-[linear-gradient(200deg,rgba(250,7,9,0.22),transparent_45%),linear-gradient(to_top,rgba(7,7,7,0.92)_8%,transparent_60%)]" />
-                  <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
+                  <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5 sm:gap-4">
                     <span>
-                      <span className="block font-display text-[clamp(2.5rem,1.6rem+2.4vw,3.75rem)] font-extrabold uppercase italic leading-[0.9] text-white">
+                      <span className="block font-display text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)] font-extrabold uppercase italic leading-[0.9] text-white">
                         {t.modality}
                         <Audience>{t.audience}</Audience>
                       </span>
@@ -137,28 +137,28 @@ export function Turmas() {
         </ul>
 
         {/* ——— The other classes ——— */}
-        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-5 lg:grid-cols-3">
           {withoutPhoto.map((t) => (
             <li key={`${t.slug}-${t.audience}`} data-card>
               <button
                 type="button"
                 onClick={() => pick(t)}
-                className="group/card block w-full rounded-[2rem] bg-white/[0.04] p-1.5 text-left ring-1 ring-white/10 transition-[box-shadow,scale] duration-700 ease-fluid hover:ring-white/25 active:scale-[0.985]"
+                className="group/card block h-full w-full rounded-[1.5rem] bg-white/[0.04] p-1 text-left ring-1 ring-white/10 transition-[box-shadow,scale] duration-700 ease-fluid hover:ring-white/25 active:scale-[0.985] sm:rounded-[2rem] sm:p-1.5"
               >
-                <span className="relative flex min-h-44 flex-col justify-end gap-8 overflow-hidden rounded-[calc(2rem-0.375rem)] bg-[#0d0d0d] p-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
+                <span className="relative flex h-full min-h-36 sm:min-h-44 flex-col justify-end gap-8 overflow-hidden rounded-[calc(1.5rem-0.25rem)] bg-[#0d0d0d] p-4 sm:rounded-[calc(2rem-0.375rem)] sm:p-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
                   <span
                     aria-hidden
                     className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-[radial-gradient(closest-side,rgba(250,7,9,0.28),transparent)] opacity-0 transition-opacity duration-700 ease-fluid group-hover/card:opacity-100"
                   />
-                  <span className="relative flex items-end justify-between gap-4">
+                  <span className="flex max-sm:static sm:relative items-end justify-between gap-4">
                     <span>
-                      <span className="block font-display text-[clamp(2.25rem,1.5rem+2vw,3.25rem)] font-extrabold uppercase italic leading-[0.9] text-white">
+                      <span className="block font-display text-[clamp(1.6rem,1rem+2.6vw,3.25rem)] font-extrabold uppercase italic leading-[0.9] text-white">
                         {t.modality}
                         <Audience>{t.audience}</Audience>
                       </span>
-                      <span className="mt-3 block text-[0.9375rem] font-medium text-white/60">Agendar treino</span>
+                      <span className="mt-3 hidden text-[0.9375rem] font-medium text-white/60 sm:block">Agendar treino</span>
                     </span>
-                    <Arrow />
+                    <Arrow className="max-sm:absolute max-sm:right-3 max-sm:top-3 max-sm:size-8" />
                   </span>
                 </span>
               </button>

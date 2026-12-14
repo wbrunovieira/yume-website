@@ -126,7 +126,7 @@ export function Hero() {
     >
       {/* ——— Photo (from the school's current site) ——— */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
-        <div data-photo-scroll className="absolute inset-y-0 right-0 w-full lg:w-[82%]">
+        <div data-photo-scroll className="absolute inset-x-0 bottom-[22%] top-0 sm:bottom-0 sm:left-auto sm:w-full lg:w-[82%]">
           <Image
             data-photo
             src="/hero/tatame.jpg"
@@ -134,11 +134,11 @@ export function Hero() {
             fill
             preload
             sizes="(min-width: 1024px) 82vw, 100vw"
-            className="object-cover object-[58%_center] lg:object-center"
+            className="object-cover object-[60%_30%] sm:object-[58%_center] lg:object-center"
           />
         </div>
         {/* Legibility + blend into the page: left fade, top/bottom fades, red wash. */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#070707_0%,rgba(7,7,7,0.94)_22%,rgba(7,7,7,0.55)_48%,rgba(7,7,7,0.15)_72%,rgba(7,7,7,0.35)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(7,7,7,0.72)_0%,rgba(7,7,7,0.6)_35%,rgba(7,7,7,0.86)_70%,#070707_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#070707_0%,rgba(7,7,7,0.94)_22%,rgba(7,7,7,0.55)_48%,rgba(7,7,7,0.15)_72%,rgba(7,7,7,0.35)_100%)] sm:max-lg:bg-[linear-gradient(180deg,rgba(7,7,7,0.72)_0%,rgba(7,7,7,0.6)_35%,rgba(7,7,7,0.86)_70%,#070707_100%)] max-sm:bg-[linear-gradient(180deg,rgba(7,7,7,0.35)_0%,rgba(7,7,7,0.05)_22%,rgba(7,7,7,0.25)_38%,rgba(7,7,7,0.85)_56%,#070707_70%)]" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#070707] to-transparent" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#070707]/80 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_78%_30%,rgba(250,7,9,0.16),transparent_70%)] mix-blend-screen" />
@@ -147,7 +147,7 @@ export function Hero() {
       {/* ——— Logo outline: a faint sketch of the mark that draws itself on load ——— */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-[38vw] top-[6vh] -z-10 sm:-right-[18vw] lg:-right-[6vw] lg:top-1/2 lg:-translate-y-1/2"
+        className="pointer-events-none absolute -right-[38vw] top-[6vh] -z-10 max-sm:hidden sm:-right-[18vw] lg:-right-[6vw] lg:top-1/2 lg:-translate-y-1/2"
       >
         <div data-glyph-scroll>
           <div data-glyph-pointer>
@@ -159,11 +159,11 @@ export function Hero() {
       </div>
 
       {/* ——— Copy ——— */}
-      <div data-copy className="mx-auto flex w-full max-w-[88rem] flex-1 flex-col justify-center">
+      <div data-copy className="mx-auto flex w-full max-w-[88rem] flex-1 flex-col justify-end pb-12 sm:justify-center sm:pb-0">
         <div className="flex flex-wrap items-center gap-2.5">
           <p
             data-tag
-            className="inline-flex w-max items-center gap-2.5 rounded-full bg-white/[0.05] px-4 py-2 text-eyebrow font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10"
+            className="hidden w-max items-center gap-2.5 rounded-full sm:inline-flex bg-white/[0.05] px-4 py-2 text-eyebrow font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10"
           >
             <span className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(250,7,9,0.8)]" />
             Yume Escola de Lutas · Novo Osasco
@@ -187,7 +187,7 @@ export function Hero() {
 
         <h1
           aria-label={`Treine ${MODALITIES.slice(0, -1).join(", ")} e ${MODALITIES.at(-1)} em Osasco`}
-          className="mt-6 font-display text-hero font-extrabold uppercase italic leading-[0.84] tracking-[-0.01em] sm:mt-6">
+          className="mt-6 font-display text-hero max-sm:text-[min(20.5vw,13vh)] font-extrabold uppercase italic leading-[0.84] tracking-[-0.01em] sm:mt-6">
           <span className="block">
             <span className="block overflow-hidden pb-[0.06em] pr-[0.12em]">
               <span data-line className="block origin-left text-white">
@@ -232,12 +232,15 @@ export function Hero() {
           </span>
         </h1>
 
-        <p data-sub className="mt-6 max-w-[34rem] text-lead leading-relaxed text-white/70 sm:mt-7">
-          Aulas para crianças e adultos em Novo Osasco, do primeiro treino à competição. Disciplina,
-          evolução e transformação através das artes marciais.
+        <p data-sub className="mt-5 max-w-[34rem] text-lead sm:mt-7 leading-relaxed text-white/70">
+          Aulas para crianças e adultos em Novo Osasco, do primeiro treino à competição.
+          <span className="hidden sm:inline">
+            {" "}
+            Disciplina, evolução e transformação através das artes marciais.
+          </span>
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-4">
+        <div className="mt-8 flex flex-col gap-1 sm:mt-9 sm:flex-row sm:items-center sm:gap-4">
           <div data-action>
             <CtaButton href={CTA.href} size="lg" className="w-full sm:w-auto">
               Agendar aula experimental
@@ -249,10 +252,10 @@ export function Hero() {
               onClick={(e) => {
                 if (scrollToHref("#turmas")) e.preventDefault();
               }}
-              className="group inline-flex h-14 w-full items-center justify-between gap-4 rounded-full bg-white/[0.04] pl-7 pr-2 text-lg font-medium text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/15 transition-[background-color,box-shadow,scale] duration-500 ease-fluid hover:bg-white/[0.08] hover:ring-white/30 active:scale-[0.98] sm:w-auto"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-base font-medium text-white/75 sm:h-14 sm:justify-between sm:gap-4 sm:bg-white/[0.04] sm:pl-7 sm:pr-2 sm:text-lg sm:text-white/90 sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] sm:ring-1 sm:ring-white/15 transition-[background-color,box-shadow,scale,color] duration-500 ease-fluid hover:text-white sm:hover:bg-white/[0.08] sm:hover:ring-white/30 active:scale-[0.98] sm:w-auto"
             >
               Ver turmas
-              <span className="grid size-10 place-items-center rounded-full bg-white/[0.07] ring-1 ring-white/10 transition-transform duration-500 ease-fluid group-hover:translate-y-0.5">
+              <span className="grid size-7 place-items-center rounded-full sm:size-10 sm:bg-white/[0.07] sm:ring-1 sm:ring-white/10 transition-transform duration-500 ease-fluid group-hover:translate-y-0.5">
                 <svg
                   aria-hidden
                   viewBox="0 0 16 16"
@@ -272,7 +275,7 @@ export function Hero() {
       </div>
 
       {/* ——— Facts ——— */}
-      <div data-copy className="mx-auto mt-10 w-full max-w-[88rem] pb-7 sm:pb-8">
+      <div data-copy className="mx-auto mt-10 hidden w-full max-w-[88rem] pb-8 sm:block">
         <span
           data-rule
           aria-hidden
